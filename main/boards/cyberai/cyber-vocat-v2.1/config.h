@@ -90,7 +90,7 @@
         .max_transfer_sz = max_trans_sz,                                          \
     }
 
-// SD卡（PG2 已换到 GPIO38，故 D0 可用 GPIO39）
+// Define the BSP_SD_CLK configuration value.
 #define BSP_SD_CLK GPIO_NUM_48
 #define BSP_SD_CMD GPIO_NUM_45
 #define BSP_SD_D0 GPIO_NUM_39

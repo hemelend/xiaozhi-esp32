@@ -64,7 +64,7 @@ public:
 #define LCD_OPCODE_WRITE_COLOR (0x32ULL)
 
 static const st7701_lcd_init_cmd_t lcd_init_cmds[] = {
-//  {cmd, { data }, data_size, delay_ms}
+// {cmd, { data }, data_size, delay_ms}
     {0x11, (uint8_t[]){0x00}, 0, 120},
     {0xFF, (uint8_t[]){0x77, 0x01, 0x00, 0x00, 0x10}, 5, 0},
     {0xC0, (uint8_t[]){0x3B, 0x00}, 2, 0},
@@ -388,7 +388,7 @@ public:
         InitializeTouch();
         InitializeButtons();
         InitializeTools();
-        InitializeKeyMonitor();  // 启动按键监听
+        InitializeKeyMonitor();  // Call InitializeKeyMonitor.
         GetBacklight()->SetBrightness(100);
     }
 

@@ -3,11 +3,11 @@
 
 #include <driver/gpio.h>
 
-// ES8389 音频编解码芯片 + 双 NS4150B 功放
+// Define the AUDIO_INPUT_SAMPLE_RATE configuration value.
 #define AUDIO_INPUT_SAMPLE_RATE 16000
 #define AUDIO_OUTPUT_SAMPLE_RATE 16000
 
-// 依据官方 esp-bsp（esp32_s31_korvo_1）
+// Define the AUDIO_I2S_GPIO_MCLK configuration value.
 #define AUDIO_I2S_GPIO_MCLK GPIO_NUM_2
 #define AUDIO_I2S_GPIO_BCLK GPIO_NUM_3
 #define AUDIO_I2S_GPIO_WS GPIO_NUM_4
@@ -19,29 +19,29 @@
 #define AUDIO_CODEC_PA_PIN GPIO_NUM_7
 #define AUDIO_CODEC_ES8389_ADDR ES8389_CODEC_DEFAULT_ADDR
 #define AUDIO_CODEC_USE_MCLK false
-#define AUDIO_INPUT_CHANNELS 1   // 默认单麦；设为 2 可测试双麦 MM（没有播放参考）
-#define AUDIO_OUTPUT_CHANNELS 2  // 立体声输出，双 NS4150B 功放
+#define AUDIO_INPUT_CHANNELS 1   // Define the AUDIO_INPUT_CHANNELS configuration value.
+#define AUDIO_OUTPUT_CHANNELS 2  // Define the AUDIO_OUTPUT_CHANNELS configuration value.
 
-// 板载用户控件
+// Define the BUILTIN_LED_GPIO configuration value.
 #define BUILTIN_LED_GPIO GPIO_NUM_37
 #define BOOT_BUTTON_GPIO GPIO_NUM_61
 
-// 4 个 ADC 按键（SET/MODE/VOL-/VOL+），电阻分压网络
+// Define the ADC_BUTTON_GPIO configuration value.
 #define ADC_BUTTON_GPIO GPIO_NUM_42
 
-// ADC 按键中心电压（mV），官方 BSP 校准数据（配合 esp32_s31_adc_calibration.c
-// 的软件校准使用，校准后读数与分压理论值一致）。
-// 按键窗口按官方算法取相邻键中点自动划分。
-// 注意：S31 的 SAR ADC 原始值是反相的（电压越高 raw 越小），
-// 未经校准的直读公式会得出相反的键序，请勿以此判断键位。
+// Define the ADC_BUTTON_SET_MV configuration value.
+// Define the ADC_BUTTON_SET_MV configuration value.
+// Define the ADC_BUTTON_SET_MV configuration value.
+// Define the ADC_BUTTON_SET_MV configuration value.
+// Define the ADC_BUTTON_SET_MV configuration value.
 #define ADC_BUTTON_SET_MV 1870
 #define ADC_BUTTON_MODE_MV 1340
 #define ADC_BUTTON_VOL_DOWN_MV 820
 #define ADC_BUTTON_VOL_UP_MV 380
 #define ADC_BUTTON_IDLE_MV 2000
 
-// LCD 子板：RGB 16 位面板（ST7262E43），800x480 横屏。
-// 背光硬件常开；复位/触摸中断线未连接。
+// Define the DISPLAY_WIDTH configuration value.
+// Define the DISPLAY_WIDTH configuration value.
 #define DISPLAY_WIDTH 800
 #define DISPLAY_HEIGHT 480
 #define DISPLAY_MIRROR_X false
@@ -72,11 +72,11 @@
 #define LCD_RGB_DATA14 GPIO_NUM_35
 #define LCD_RGB_DATA15 GPIO_NUM_36
 
-// GT1151 触摸，与 codec 共享 I2C 总线（无复位/中断线）
+// Define the CAMERA_PIN_XCLK configuration value.
 
-// OV3660 / SC101IOT 摄像头，DVP 接口（SCCB 与 codec 共享 I2C 总线）。
-// OV3660 的 SCCB 7-bit 地址为 0x3c，SC101IOT 为 0x68；启动时自动探测。
-// 参数以官方 factory demo 的 BSP 实测值为准：XCLK 20MHz，SCCB 10kHz。
+// Define the CAMERA_PIN_XCLK configuration value.
+// Define the CAMERA_PIN_XCLK configuration value.
+// Define the CAMERA_PIN_XCLK configuration value.
 #define CAMERA_PIN_XCLK GPIO_NUM_55
 #define CAMERA_PIN_PCLK GPIO_NUM_54
 #define CAMERA_PIN_VSYNC GPIO_NUM_56

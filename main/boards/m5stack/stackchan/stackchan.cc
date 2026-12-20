@@ -486,7 +486,7 @@ public:
 
 
 private:
-    // Owned device handle (NOT inherited from I2cDevice — see class comment).
+    // The handle is owned by Stackchan and is not inherited from I2cDevice.
     // Registered at 100 kHz in the constructor so this transport runs slower
     // than the rest of the bus.
     i2c_master_dev_handle_t i2c_device_ = nullptr;

@@ -9,8 +9,8 @@
 // is defined determines which class XPowersPMU is typedef'd to. The macro only takes
 // effect for the current translation unit, so it must be defined before including
 // this wrapper, e.g.:
-//   #define XPOWERS_CHIP_AXP2101
-//   #include "xpower.h"
+// #define XPOWERS_CHIP_AXP2101
+// #include "xpower.h"
 #if !defined(XPOWERS_CHIP_AXP192) && !defined(XPOWERS_CHIP_AXP202) && !defined(XPOWERS_CHIP_AXP2101)
 #error "Define XPOWERS_CHIP_AXP192/AXP202/AXP2101 before including xpower.h, \
 otherwise XPowersLib.h does not generate the XPowersPMU typedef"
@@ -21,10 +21,10 @@ otherwise XPowersLib.h does not generate the XPowersPMU typedef"
 // Generic XPowers power-management chip wrapper.
 //
 // How it hooks into I2cDevice (single bus handle):
-//   - The bus device handle is registered once by I2cDevice;
-//   - The XPowers library reuses that same handle through read/write callbacks
-//     instead of calling i2c_master_bus_add_device itself;
-//   - The actual I2C transfers go through the inherited ReadRegs/WriteRegs.
+// - The bus device handle is registered once by I2cDevice;
+// - The XPowers library reuses that same handle through read/write callbacks
+// instead of calling i2c_master_bus_add_device itself;
+// - The actual I2C transfers go through the inherited ReadRegs/WriteRegs.
 //
 // The chip is determined by the XPowersPMU typedef, so the same code works for
 // AXP192 / AXP202 / AXP2101 alike. Subclasses (e.g. each board's Pmic) may still

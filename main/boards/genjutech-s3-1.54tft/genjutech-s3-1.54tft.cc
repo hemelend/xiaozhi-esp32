@@ -65,7 +65,7 @@ private:
     }
 
     void InitializePowerSaveTimer() {
-        // 第一个参数不为 -1 时，进入睡眠会关闭音频输入
+        // Set power save timer  to new PowerSaveTimer(240, 60).
         power_save_timer_ = new PowerSaveTimer(240, 60);
         power_save_timer_->OnEnterSleepMode([this]() {
             GetDisplay()->SetPowerSaveMode(true);
@@ -115,10 +115,10 @@ private:
             app.ToggleChatState();
         });
         // boot_button_.OnPressDown([this]() {
-        //     Application::GetInstance().StartListening();
+        // Application::GetInstance().StartListening();
         // });
         // boot_button_.OnPressUp([this]() {
-        //     Application::GetInstance().StopListening();
+        // Application::GetInstance().StopListening();
         // });
 
         volume_up_button_.OnClick([this]() {
@@ -171,7 +171,7 @@ private:
 
         esp_lcd_panel_io_handle_t panel_io = nullptr;
         esp_lcd_panel_handle_t panel = nullptr;
-        // 液晶屏控制IO初始化
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install panel IO");
         esp_lcd_panel_io_spi_config_t io_config = {};
         io_config.cs_gpio_num = DISPLAY_CS;
@@ -183,7 +183,7 @@ private:
         io_config.lcd_param_bits = 8;
         ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI3_HOST, &io_config, &panel_io));
 
-        // 初始化液晶屏驱动芯片ST7789
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install LCD driver");
         esp_lcd_panel_dev_config_t panel_config = {};
         panel_config.reset_gpio_num = DISPLAY_RES;

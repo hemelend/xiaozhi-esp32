@@ -39,22 +39,22 @@
 #define DISPLAY_BACKLIGHT_OUTPUT_INVERT false
 
 
-// *****虫洞开发板配置选择******开始*****
-// 开发板硬件版本选择,在下面选项中只打开一个
-// 屏幕选择,在下面选项中只打开一个,横屏竖屏模式通过语音直接切换,各版本屏幕重点关注尺寸，
-// 如果不清除选择哪个选项，可询问客服
+// Apply this block when chd esp32s3 box lcd 35 is configured.
+// Apply this block when chd esp32s3 box lcd 35 is configured.
+// Apply this block when chd esp32s3 box lcd 35 is configured.
+// Apply this block when chd esp32s3 box lcd 35 is configured.
 
 #if CONFIG_CHD_ESP32S3_BOX_LCD_35
-    #define USE_LCD_3_5                 // 3.5寸屏幕        ST7796
-// #define USE_LCD_3_5_TFT             // 3.5寸屏幕        ST7796
+    #define USE_LCD_3_5                 // Define the USE_LCD_3_5 configuration value.
+// Handle the alternate build configuration.
 #else
-    #define USE_LCD_2_8                    // 2.8寸屏幕    ST7789
+    #define USE_LCD_2_8                    // Define the USE_LCD_2_8 configuration value.
 #endif
 
-// *****虫洞开发板配置选择******结束*****
+// Apply this block when use lcd 3 5 is configured.
 #ifdef USE_LCD_3_5
     #define USE_LCD_ST7796_480X320_3_5
-#ifdef USE_LCD_ST7796_480X320_3_5       // 3.5寸
+#ifdef USE_LCD_ST7796_480X320_3_5       // Apply this block when use lcd st7796 480x320 3 5 is configured.
     #define DISPLAY_WIDTH               480
     #define DISPLAY_HEIGHT              320
     #define DISPLAY_INVERT_COLOR        true
@@ -67,10 +67,10 @@
 
 #ifdef USE_LCD_3_5_TFT
     #define USE_LCD_ST7796_480X320_3_5_TFT
-#ifdef USE_LCD_ST7796_480X320_3_5_TFT   // 3.5寸
+#ifdef USE_LCD_ST7796_480X320_3_5_TFT   // Apply this block when use lcd st7796 480x320 3 5 tft is configured.
     #define DISPLAY_WIDTH               480
     #define DISPLAY_HEIGHT              320
-    #define DISPLAY_INVERT_COLOR        false       // 只有这个参数不一样
+    #define DISPLAY_INVERT_COLOR        false       // Define the DISPLAY_INVERT_COLOR configuration value.
     #define DISPLAY_MIRROR_X            false
     #define DISPLAY_MIRROR_Y            false
     #define DISPLAY_SWAP_XY             true
@@ -80,7 +80,7 @@
 
 #ifdef USE_LCD_2_8
     #define USE_LCD_ST7789_320X240_2_8
-#ifdef USE_LCD_ST7789_320X240_2_8       // 2.8寸
+#ifdef USE_LCD_ST7789_320X240_2_8       // Apply this block when use lcd st7789 320x240 2 8 is configured.
     #define DISPLAY_WIDTH               320
     #define DISPLAY_HEIGHT              240
     #define DISPLAY_INVERT_COLOR        false
@@ -91,7 +91,7 @@
 #endif
 #endif
 
-// 下面是虫洞esp-box开发板摄像头引脚配置
+// Define the CAMERA_PIN_PWDN configuration value.
 #define CAMERA_PIN_PWDN                 (GPIO_NUM_NC)
 #define CAMERA_PIN_RESET                (GPIO_NUM_NC)
 

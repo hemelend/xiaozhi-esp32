@@ -19,65 +19,65 @@ public:
     virtual const lv_img_dsc_t* image_dsc() const;
 
     /**
-     * Start/restart GIF animation
-     */
+ * Start/restart GIF animation
+ */
     void Start();
 
     /**
-     * Pause GIF animation
-     */
+ * Pause GIF animation
+ */
     void Pause();
 
     /**
-     * Resume GIF animation
-     */
+ * Resume GIF animation
+ */
     void Resume();
 
     /**
-     * Stop GIF animation and rewind to first frame
-     */
+ * Stop GIF animation and rewind to first frame
+ */
     void Stop();
 
     /**
-     * Check if GIF is currently playing
-     */
+ * Check if GIF is currently playing
+ */
     bool IsPlaying() const;
 
     /**
-     * Check if GIF was loaded successfully
-     */
+ * Check if GIF was loaded successfully
+ */
     bool IsLoaded() const;
 
     /**
-     * Get loop count
-     */
+ * Get loop count
+ */
     int32_t GetLoopCount() const;
 
     /**
-     * Set loop count
-     */
+ * Set loop count
+ */
     void SetLoopCount(int32_t count);
 
     /**
-     * Get loop delay in milliseconds (delay between loops)
-     */
+ * Get loop delay in milliseconds (delay between loops)
+ */
     uint32_t GetLoopDelay() const;
 
     /**
-     * Set loop delay in milliseconds (delay between loops)
-     * @param delay_ms Delay in milliseconds before starting next loop. 0 means no delay.
-     */
+ * Set loop delay in milliseconds (delay between loops)
+ * @param delay_ms Delay in milliseconds before starting next loop. 0 means no delay.
+ */
     void SetLoopDelay(uint32_t delay_ms);
 
     /**
-     * Get GIF dimensions
-     */
+ * Get GIF dimensions
+ */
     uint16_t width() const;
     uint16_t height() const;
 
     /**
-     * Set frame update callback
-     */
+ * Set frame update callback
+ */
     void SetFrameCallback(std::function<void()> callback);
 
 private:
@@ -106,12 +106,12 @@ private:
     std::function<void()> frame_callback_;
     
     /**
-     * Update to next frame
-     */
+ * Update to next frame
+ */
     void NextFrame();
     
     /**
-     * Cleanup resources
-     */
+ * Cleanup resources
+ */
     void Cleanup();
 };

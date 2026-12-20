@@ -229,7 +229,7 @@ bool AudioService::ReadAudioData(std::vector<int16_t>& data, int sample_rate, in
     debug_statistics_.input_count++;
 
 #if CONFIG_USE_AUDIO_DEBUGGER
-    // 音频调试：发送原始音频数据
+    // Check this condition.
     if (audio_debugger_ == nullptr) {
         audio_debugger_ = std::make_unique<AudioDebugger>();
     }
@@ -493,7 +493,7 @@ void AudioService::OpusCodecTask() {
                         {
                             std::lock_guard<std::mutex> lock2(audio_queue_mutex_);
                             /* Never let a full send queue stall encoding: stale realtime
-                             * audio is useless to the server, so drop the oldest packet. */
+ * audio is useless to the server, so drop the oldest packet. */
                             if (audio_send_queue_.size() >= MAX_SEND_PACKETS_IN_QUEUE) {
                                 audio_send_queue_.pop_front();
                             }
@@ -583,9 +583,9 @@ void AudioService::PushTaskToEncodeQueue(AudioTaskType type, std::vector<int16_t
         }
 
         /* Microphone audio is realtime, so drop the oldest frame instead of blocking.
-         * Blocking here would stall the audio engine task (AFE fetch) and deadlock the
-         * whole input pipeline when the send queue stops being drained (e.g. network
-         * congestion or a failed UDP send). */
+ * Blocking here would stall the audio engine task (AFE fetch) and deadlock the
+ * whole input pipeline when the send queue stops being drained (e.g. network
+ * congestion or a failed UDP send). */
         if (audio_encode_queue_.size() >= MAX_ENCODE_TASKS_IN_QUEUE) {
             audio_encode_queue_.pop_front();
             dropped_total = ++debug_statistics_.encode_drop_count;
@@ -595,7 +595,7 @@ void AudioService::PushTaskToEncodeQueue(AudioTaskType type, std::vector<int16_t
     }
 
     /* Log outside the lock (UART writes are slow and would starve the codec task),
-     * at most once per second. */
+ * at most once per second. */
     if (dropped_total > 0) {
         int64_t now = esp_timer_get_time();
         if (now - last_encode_drop_log_time_ >= 1000000) {

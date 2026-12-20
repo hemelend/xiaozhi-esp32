@@ -26,9 +26,9 @@
  #include "esp_check.h"
  #include "esp_compiler.h"
  /* GC9309NA LCD controller driver for ESP-IDF
-  * SPDX-FileCopyrightText: 2024 Your Name
-  * SPDX-License-Identifier: Apache-2.0
-  */
+ * SPDX-FileCopyrightText: 2024 Your Name
+ * SPDX-License-Identifier: Apache-2.0
+ */
  
   #include "freertos/FreeRTOS.h"
   #include "freertos/task.h"
@@ -67,7 +67,7 @@
   #define GC9309NA_CMD_REG_ENABLE1   0xFE
   #define GC9309NA_CMD_REG_ENABLE2   0xEF
   
-  // 自检模式颜色定义
+  // Declare the const value.
  
  
   static const char *TAG = "lcd_panel.gc9309na";
@@ -177,11 +177,11 @@
           vTaskDelay(pdMS_TO_TICKS(120));
       } else {
           // Software reset
-         //  uint8_t unlock_cmd[] = {GC9309NA_CMD_REG_ENABLE1, GC9309NA_CMD_REG_ENABLE2};
-         //  ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(gc9309->io, 0xFE, unlock_cmd, 2), 
-         //                    TAG, "Unlock failed");
-         //  ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(gc9309->io, LCD_CMD_SWRESET, NULL, 0),
-         //                    TAG, "SW Reset failed");
+         // uint8_t unlock_cmd[] = {GC9309NA_CMD_REG_ENABLE1, GC9309NA_CMD_REG_ENABLE2};
+         // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(gc9309->io, 0xFE, unlock_cmd, 2),
+         // TAG, "Unlock failed");
+         // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(gc9309->io, LCD_CMD_SWRESET, NULL, 0),
+         // TAG, "SW Reset failed");
           vTaskDelay(pdMS_TO_TICKS(120));
       }
       return ESP_OK;
@@ -218,11 +218,11 @@
      ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, 0x8D, (uint8_t[]){0x51}, 1), TAG, "DINV failed");
      ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, 0x8E, (uint8_t[]){0x70}, 1), TAG, "DINV failed");
  
-     //高低位交换 
+     // Call ESP_RETURN_ON_ERROR.
      ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, 0xB4, (uint8_t[]){0x80}, 1), TAG, "DINV failed");
  
      gc9309->colmod_val = 0x05; // RGB565
-     gc9309->madctl_val = 0x48;  // BGR顺序，设置bit3=1（即0x08）
+     gc9309->madctl_val = 0x48;  // Set madctl val to 0x48.
      ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, GC9309NA_CMD_COLMOD, &gc9309->colmod_val, 1), TAG, "DINV failed");
      ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, GC9309NA_CMD_MADCTL, &gc9309->madctl_val, 1), TAG, "DINV failed");
      ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, 0XBF, (uint8_t[]){0X1F}, 1), TAG, "DINV failed");
@@ -326,36 +326,36 @@
   
   static esp_err_t panel_gc9309na_mirror(esp_lcd_panel_t *panel, bool mirror_x, bool mirror_y)
   {
-    //   gc9309na_panel_t *gc9309 = __containerof(panel, gc9309na_panel_t, base);
-    //   esp_lcd_panel_io_handle_t io = gc9309->io;
-    //   if (mirror_x) {
-    //      gc9309->madctl_val |= LCD_CMD_MX_BIT;
-    //  } else {
-    //      gc9309->madctl_val &= ~LCD_CMD_MX_BIT;
-    //  }
-    //  if (mirror_y) {
-    //      gc9309->madctl_val |= LCD_CMD_MY_BIT;
-    //  } else {
-    //      gc9309->madctl_val &= ~LCD_CMD_MY_BIT;
-    //  }
-    //  ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_MADCTL, (uint8_t[]) {
-    //      gc9309->madctl_val
-    //  }, 1), TAG, "io tx param failed");
+    // gc9309na_panel_t *gc9309 = __containerof(panel, gc9309na_panel_t, base);
+    // esp_lcd_panel_io_handle_t io = gc9309->io;
+    // if (mirror_x) {
+    // gc9309->madctl_val |= LCD_CMD_MX_BIT;
+    // } else {
+    // gc9309->madctl_val &= ~LCD_CMD_MX_BIT;
+    // }
+    // if (mirror_y) {
+    // gc9309->madctl_val |= LCD_CMD_MY_BIT;
+    // } else {
+    // gc9309->madctl_val &= ~LCD_CMD_MY_BIT;
+    // }
+    // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_MADCTL, (uint8_t[]) {
+    // gc9309->madctl_val
+    // }, 1), TAG, "io tx param failed");
      return ESP_OK;
   }
   
   static esp_err_t panel_gc9309na_swap_xy(esp_lcd_panel_t *panel, bool swap_axes)
   {
-    //   gc9309na_panel_t *gc9309 = __containerof(panel, gc9309na_panel_t, base);
-    //   esp_lcd_panel_io_handle_t io = gc9309->io;
-    //   if (swap_axes) {
-    //      gc9309->madctl_val |= LCD_CMD_MV_BIT;
-    //   } else {
-    //      gc9309->madctl_val &= ~LCD_CMD_MV_BIT;
-    //   }
-    //   ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_MADCTL, (uint8_t[]) {
-    //      gc9309->madctl_val
-    //   }, 1), TAG, "io tx param failed");
+    // gc9309na_panel_t *gc9309 = __containerof(panel, gc9309na_panel_t, base);
+    // esp_lcd_panel_io_handle_t io = gc9309->io;
+    // if (swap_axes) {
+    // gc9309->madctl_val |= LCD_CMD_MV_BIT;
+    // } else {
+    // gc9309->madctl_val &= ~LCD_CMD_MV_BIT;
+    // }
+    // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_MADCTL, (uint8_t[]) {
+    // gc9309->madctl_val
+    // }, 1), TAG, "io tx param failed");
       return ESP_OK;
   }
   

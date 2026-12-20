@@ -70,7 +70,7 @@ private:
                         self->power_status_ = kDeviceBatterySupply;
                     }
 
-                    /* 低于某个电量，会自动关机 */
+                    /* Check this condition. */
                     if (self->power_manager_->low_voltage_ < 2630 && self->power_status_ == kDeviceBatterySupply) {
                         esp_timer_stop(self->power_manager_->timer_handle_);
 
@@ -173,18 +173,18 @@ private:
         esp_err_t ret = ESP_OK;
         esp_io_expander_new_i2c_tca95xx_16bit(i2c_bus_, AW9523B_ADDR, &io_exp_handle);
 
-        // ret |= esp_io_expander_set_pullupdown(io_exp_handle, DRV_IO_EXP_INPUT_MASK, IO_EXPANDER_PULL_NONE); 
+        // ret |= esp_io_expander_set_pullupdown(io_exp_handle, DRV_IO_EXP_INPUT_MASK, IO_EXPANDER_PULL_NONE);
 
         ret |= esp_io_expander_set_dir(io_exp_handle, DRV_IO_EXP_OUTPUT_MASK, IO_EXPANDER_OUTPUT);
         ret |= esp_io_expander_set_dir(io_exp_handle, DRV_IO_EXP_INPUT_MASK, IO_EXPANDER_INPUT);
 
         ret |= esp_io_expander_set_level(io_exp_handle, XIO_VDD_2V8_EN, 1); /* 0308 */
-        ret |= esp_io_expander_set_level(io_exp_handle, XIO_VDD_3V3_EN, 1); /* 电源 */
+        ret |= esp_io_expander_set_level(io_exp_handle, XIO_VDD_3V3_EN, 1); /* Call esp_io_expander_set_level. */
         ret |= esp_io_expander_set_level(io_exp_handle, XIO_ESP_ADC_SEL, 1); /* ADC */
-        ret |= esp_io_expander_set_level(io_exp_handle, XIO_VDDA_3V3_EN, 1);/* 音频电源 */
-        ret |= esp_io_expander_set_level(io_exp_handle, XIO_VBAT_EN, 1);    /* 音频 */
-        ret |= esp_io_expander_set_level(io_exp_handle, XIO_PA_CTRL, 1);    /* 音频功放 */
-        ret |= esp_io_expander_set_level(io_exp_handle, XIO_LCD_BL, 0);     /* LCD背光 */
+        ret |= esp_io_expander_set_level(io_exp_handle, XIO_VDDA_3V3_EN, 1);/* Call esp_io_expander_set_level. */
+        ret |= esp_io_expander_set_level(io_exp_handle, XIO_VBAT_EN, 1);    /* audio */
+        ret |= esp_io_expander_set_level(io_exp_handle, XIO_PA_CTRL, 1);    /* Call esp_io_expander_set_level. */
+        ret |= esp_io_expander_set_level(io_exp_handle, XIO_LCD_BL, 0);     /* Call assert. */
 
         assert(ret == ESP_OK);
     }
@@ -222,7 +222,7 @@ private:
         esp_lcd_panel_io_handle_t panel_io = nullptr;
         esp_lcd_panel_handle_t panel = nullptr;
         ESP_LOGD(TAG, "Install panel IO");
-        // 液晶屏控制IO初始化
+        // Set io config to {}.
         esp_lcd_panel_io_spi_config_t io_config = {};
         io_config.cs_gpio_num = LCD_CS_PIN;
         io_config.dc_gpio_num = LCD_DC_PIN;
@@ -233,7 +233,7 @@ private:
         io_config.lcd_param_bits = 8;
         esp_lcd_new_panel_io_spi(SPI2_HOST, &io_config, &panel_io);
 
-        // 初始化液晶屏驱动芯片ST7789
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install LCD driver");
         esp_lcd_panel_dev_config_t panel_config = {};
         panel_config.reset_gpio_num = GPIO_NUM_NC;
@@ -352,13 +352,13 @@ private:
         }, this);
     }
 
-    /* 初始化摄像头：GC0308； */
-    /* 根据正点原子官方示例参数 */
+    /* Initializecamera: GC0308; */
+    /* Implement InitializeCamera. */
     void InitializeCamera() {
-        esp_io_expander_set_level(io_exp_handle, XIO_TP_CAM_RESET, 0);  /* 确保复位 */ 
-        vTaskDelay(pdMS_TO_TICKS(50));                                  /* 延长复位保持时间 */
-        esp_io_expander_set_level(io_exp_handle, XIO_TP_CAM_RESET, 1);  /* 释放复位 */
-        vTaskDelay(pdMS_TO_TICKS(50));                                  /* 延长 50ms */
+        esp_io_expander_set_level(io_exp_handle, XIO_TP_CAM_RESET, 0);  /* Call vTaskDelay. */
+        vTaskDelay(pdMS_TO_TICKS(50));                                  /* Call esp_io_expander_set_level. */
+        esp_io_expander_set_level(io_exp_handle, XIO_TP_CAM_RESET, 1);  /* Call vTaskDelay. */
+        vTaskDelay(pdMS_TO_TICKS(50));                                  /* Set dvp pin config to {. */
 
         /* DVP pin configuration */
         static esp_cam_ctlr_dvp_pin_config_t dvp_pin_config = {
@@ -379,11 +379,11 @@ private:
             .xclk_io = CAM_PIN_XCLK,
         };
 
-        /* 复用 I2C 总线 */
+        /* Set sccb config to {. */
         esp_video_init_sccb_config_t sccb_config = {
-            .init_sccb = false,         /* 不初始化新的 SCCB，使用现有的 I2C 总线 */
-            .i2c_handle = i2c_bus_,     /* 使用现有的 I2C 总线句柄 */ 
-            .freq = 100000,             /* SCCB 通信频率，通常为 100kHz */
+            .init_sccb = false,         /* Set i2c handle accordingly. */
+            .i2c_handle = i2c_bus_,     /* Set the I2C operating frequency to 100 kHz. */
+            .freq = 100000,             /* Set dvp config to {. */
         };
 
         esp_video_init_dvp_config_t dvp_config = {
@@ -437,20 +437,20 @@ public:
     }
 
     // virtual Backlight* GetBacklight() override {
-    //     static PwmBacklight backlight(GPIO_NUM_0, DISPLAY_BACKLIGHT_OUTPUT_INVERT);
-    //     return &backlight;
+    // static PwmBacklight backlight(GPIO_NUM_0, DISPLAY_BACKLIGHT_OUTPUT_INVERT);
+    // return &backlight;
     // }
 
     // virtual bool GetBatteryLevel(int& level, bool& charging, bool& discharging) override {
-    //     static bool last_discharging = false;
-    //     charging = power_manager_->IsCharging();
-    //     discharging = power_manager_->IsDischarging();
-    //     if (discharging != last_discharging) {
-    //         power_save_timer_->SetEnabled(discharging);
-    //         last_discharging = discharging;
-    //     }
-    //     level = power_manager_->GetBatteryLevel();
-    //     return true;
+    // static bool last_discharging = false;
+    // charging = power_manager_->IsCharging();
+    // discharging = power_manager_->IsDischarging();
+    // if (discharging != last_discharging) {
+    // power_save_timer_->SetEnabled(discharging);
+    // last_discharging = discharging;
+    // }
+    // level = power_manager_->GetBatteryLevel();
+    // return true;
     // }
 
     virtual void SetPowerSaveLevel(PowerSaveLevel level) override {
@@ -467,5 +467,5 @@ public:
 
 DECLARE_BOARD(atk_dnesp32s3_box3);
 
-// 定义静态成员变量
+// Declare the atk dnesp32s3 box3 value.
 atk_dnesp32s3_box3* atk_dnesp32s3_box3::instance_ = nullptr;

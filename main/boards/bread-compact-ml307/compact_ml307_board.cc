@@ -149,7 +149,7 @@ private:
         });
     }
 
-    // 物联网初始化，添加对 AI 可见设备
+    // Call InitializeTools.
     void InitializeTools() {
         static LampController lamp(LAMP_GPIO);
     }

@@ -706,7 +706,7 @@ static const jd9365_lcd_init_cmd_t lcd_init_cmds[] = {
     {0xE1, (uint8_t[]){0x93}, 1, 0},
     {0xE2, (uint8_t[]){0x65}, 1, 0},
     {0xE3, (uint8_t[]){0xF8}, 1, 0},
-    {0x80, (uint8_t[]){0x01}, 1, 0}, // 0X03：4-LANE;0X02：3-LANE;0X01:2-LANE
+    {0x80, (uint8_t[]){0x01}, 1, 0}, // 0X03: 4-LANE;0X02: 3-LANE;0X01:2-LANE
 
     {0xE0, (uint8_t[]){0x01}, 1, 0},
     {0x00, (uint8_t[]){0x00}, 1, 0},
@@ -1109,8 +1109,8 @@ static const jd9365_lcd_init_cmd_t lcd_init_cmds[] = {
     {0x02, (uint8_t[]){0xB3}, 1, 0},
     {0x09, (uint8_t[]){0x61}, 1, 0},
     {0x0E, (uint8_t[]){0x48}, 1, 0},
-    {0x37, (uint8_t[]){0x58}, 1, 0}, // 全志
-    {0x2B, (uint8_t[]){0x0F}, 1, 0}, // 全志
+    {0x37, (uint8_t[]){0x58}, 1, 0}, // Initialize the uint8 t value.
+    {0x2B, (uint8_t[]){0x0F}, 1, 0}, // Initialize the uint8 t value.
 
     {0xE0, (uint8_t[]){0x00}, 1, 0},
 

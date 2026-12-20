@@ -6,7 +6,7 @@
 #define AUDIO_INPUT_SAMPLE_RATE  16000
 #define AUDIO_OUTPUT_SAMPLE_RATE 24000
 
-// 如果使用 Duplex I2S 模式，请注释下面一行
+// Define the AUDIO_I2S_METHOD_SIMPLEX configuration value.
 #define AUDIO_I2S_METHOD_SIMPLEX
 
 #ifdef AUDIO_I2S_METHOD_SIMPLEX
@@ -27,7 +27,7 @@
 #endif
 
 
-#ifdef  CONFIG_BOARD_NO_MOTOR_CONTROL  // 没有电机控制功能的版本
+#ifdef  CONFIG_BOARD_NO_MOTOR_CONTROL  // Apply this block when board no motor control is configured.
     #define BUILTIN_LED_GPIO        GPIO_NUM_14
     #define BOOT_BUTTON_GPIO        GPIO_NUM_0
     #define TOUCH_BUTTON_GPIO       GPIO_NUM_NC
@@ -44,7 +44,7 @@
 
 #endif
 
-#ifdef  CONFIG_BOARD_HAVE_MOTOR_CONTROL  // 有电机控制功能的版本
+#ifdef  CONFIG_BOARD_HAVE_MOTOR_CONTROL  // Apply this block when board have motor control is configured.
 
     #define BUILTIN_LED_GPIO        GPIO_NUM_NC
     #define BOOT_BUTTON_GPIO        GPIO_NUM_0
@@ -63,7 +63,7 @@
 
 
 #if CONFIG_WK_ESP32S3_DEV_DISPLAY_OLED
-    // WK ESP32S3 DEV 使用 OLED
+    // WK ESP32S3 DEV Use OLED
     #define DISPLAY_SDA_PIN GPIO_NUM_8
     #define DISPLAY_SCL_PIN GPIO_NUM_9
     #define DISPLAY_WIDTH   128
@@ -83,7 +83,7 @@
     #endif
 
 #elif CONFIG_WK_ESP32S3_DEV_DISPLAY_LCD
-    // WK ESP32S3 DEV 使用 LCD
+    // WK ESP32S3 DEV Use LCD
     #ifdef CONFIG_LCD_ST7789_240X320
     #define LCD_TYPE_ST7789_SERIAL
     #define DISPLAY_WIDTH   240
@@ -309,7 +309,7 @@
     #define DISPLAY_SPI_MODE 0
     #endif
 
-    // 新增
+    // Apply this block when lcd nv3030b 240x320 is configured.
     #ifdef CONFIG_LCD_NV3030B_240X320
     #define LCD_TYPE_NV3030B_SERIAL
     #define DISPLAY_WIDTH   240
@@ -325,7 +325,7 @@
     #define DISPLAY_SPI_MODE 0
     #endif
 
-    // 新增
+    // Apply this block when lcd ili9486 320x480 is configured.
     #ifdef CONFIG_LCD_ILI9486_320X480
     #define LCD_TYPE_ILI9486_SERIAL
     #define DISPLAY_WIDTH   320

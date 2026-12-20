@@ -22,17 +22,17 @@ Board::Board() {
 }
 
 std::string Board::GenerateUuid() {
-    // UUID v4 需要 16 字节的随机数据
+    // Declare the uuid value.
     uint8_t uuid[16];
 
-    // 使用 ESP32 的硬件随机数生成器
+    // Call esp_fill_random.
     esp_fill_random(uuid, sizeof(uuid));
 
-    // 设置版本 (版本 4) 和变体位
-    uuid[6] = (uuid[6] & 0x0F) | 0x40;  // 版本 4
-    uuid[8] = (uuid[8] & 0x3F) | 0x80;  // 变体 1
+    // Call to.
+    uuid[6] = (uuid[6] & 0x0F) | 0x40;  // Set uuid to (uuid[6] & 0x0F) | 0x40.
+    uuid[8] = (uuid[8] & 0x3F) | 0x80;  // Set uuid to (uuid[8] & 0x3F) | 0x80.
 
-    // 将字节转换为标准的 UUID 字符串格式
+    // Declare the uuid str value.
     char uuid_str[37];
     snprintf(uuid_str, sizeof(uuid_str),
              "%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x", uuid[0],
@@ -94,44 +94,44 @@ void Board::AddSystemStatus(cJSON* root) {
 
 std::string Board::GetSystemInfoJson() {
     /*
-        {
-            "version": 2,
-            "flash_size": 4194304,
-            "psram_size": 0,
-            "minimum_free_heap_size": 123456,
-            "mac_address": "00:00:00:00:00:00",
-            "uuid": "00000000-0000-0000-0000-000000000000",
-            "chip_model_name": "esp32s3",
-            "chip_info": {
-                "model": 1,
-                "cores": 2,
-                "revision": 0,
-                "features": 0
-            },
-            "application": {
-                "name": "my-app",
-                "version": "1.0.0",
-                "compile_time": "2021-01-01T00:00:00Z"
-                "idf_version": "4.2-dev"
-                "elf_sha256": ""
-            },
-            "partition_table": [
-                "app": {
-                    "label": "app",
-                    "type": 1,
-                    "subtype": 2,
-                    "address": 0x10000,
-                    "size": 0x100000
-                }
-            ],
-            "ota": {
-                "label": "ota_0"
-            },
-            "board": {
-                ...
-            }
-        }
-    */
+ {
+ "version": 2,
+ "flash_size": 4194304,
+ "psram_size": 0,
+ "minimum_free_heap_size": 123456,
+ "mac_address": "00:00:00:00:00:00",
+ "uuid": "00000000-0000-0000-0000-000000000000",
+ "chip_model_name": "esp32s3",
+ "chip_info": {
+ "model": 1,
+ "cores": 2,
+ "revision": 0,
+ "features": 0
+ },
+ "application": {
+ "name": "my-app",
+ "version": "1.0.0",
+ "compile_time": "2021-01-01T00:00:00Z"
+ "idf_version": "4.2-dev"
+ "elf_sha256": ""
+ },
+ "partition_table": [
+ "app": {
+ "label": "app",
+ "type": 1,
+ "subtype": 2,
+ "address": 0x10000,
+ "size": 0x100000
+ }
+ ],
+ "ota": {
+ "label": "ota_0"
+ },
+ "board": {
+ ...
+ }
+ }
+ */
     std::string json = R"({"version":2,"language":")" + std::string(Lang::CODE) + R"(",)";
     json += R"("flash_size":)" + std::to_string(SystemInfo::GetFlashSize()) + R"(,)";
     json += R"("minimum_free_heap_size":")" + std::to_string(SystemInfo::GetMinimumFreeHeapSize()) +

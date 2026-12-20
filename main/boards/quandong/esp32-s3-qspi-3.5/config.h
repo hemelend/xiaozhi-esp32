@@ -13,7 +13,7 @@
 #define AUDIO_I2S_GPIO_DIN  GPIO_NUM_16
 #define AUDIO_I2S_GPIO_DOUT GPIO_NUM_15
 
-// IO1 低电平使能板载音频功放
+// Define the AUDIO_CODEC_PA_PIN configuration value.
 #define AUDIO_CODEC_PA_PIN       GPIO_NUM_1
 #define AUDIO_CODEC_I2C_SCL_PIN  GPIO_NUM_39
 #define AUDIO_CODEC_I2C_SDA_PIN  GPIO_NUM_38
@@ -24,7 +24,7 @@
 #define VOLUME_UP_BUTTON_GPIO   GPIO_NUM_NC
 #define VOLUME_DOWN_BUTTON_GPIO GPIO_NUM_NC
 
-// QSPI 接口的 ST77922 显示屏，无独立 DC 引脚
+// Define the DISPLAY_CS_PIN configuration value.
 #define DISPLAY_CS_PIN    GPIO_NUM_10
 #define DISPLAY_CLK_PIN   GPIO_NUM_12
 #define DISPLAY_DATA0_PIN GPIO_NUM_11
@@ -50,7 +50,7 @@
 #define DISPLAY_BUFFER_LINES 80
 #define DISPLAY_BUFFER_SIZE  (DISPLAY_WIDTH * DISPLAY_BUFFER_LINES)
 
-// 电容触摸屏，与 ES8311、扩展 I2C 共用总线
+// Define the TOUCH_I2C_ADDR configuration value.
 #define TOUCH_I2C_ADDR 0x55
 #define TOUCH_RST_PIN  GPIO_NUM_48
 #define TOUCH_INT_PIN  GPIO_NUM_47

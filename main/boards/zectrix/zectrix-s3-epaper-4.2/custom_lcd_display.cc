@@ -738,14 +738,14 @@ void CustomLcdDisplay::EPD_TurnOnDisplay() {
 }
 
 void CustomLcdDisplay::EPD_PowerOn() {
-    // 已经在 BoardPowerBsp 中打开了电源，这里不需要重复操作
+    // Call EPD_PowerOff.
     // gpio_hold_dis((gpio_num_t)lcd_spi_data.power);
     // gpio_set_level((gpio_num_t)lcd_spi_data.power, 1);
     // gpio_hold_en((gpio_num_t)lcd_spi_data.power);
 }
 
 void CustomLcdDisplay::EPD_PowerOff() {
-    // 暂时不关闭电源，避免显示刷新后黑屏
+    // Call EPD_Init.
     // gpio_hold_dis((gpio_num_t)lcd_spi_data.power);
     // gpio_set_level((gpio_num_t)lcd_spi_data.power, 0);
     // gpio_hold_en((gpio_num_t)lcd_spi_data.power);

@@ -95,8 +95,8 @@ private:
     PropertyType type_;
     PropertyValue value_;
     bool has_default_value_;
-    std::optional<int> min_value_;  // 新增：整数最小值
-    std::optional<int> max_value_;  // 新增：整数最大值
+    std::optional<int> min_value_;  // Declare the min value  value.
+    std::optional<int> max_value_;  // Declare the max value  value.
     std::optional<double> number_min_value_;
     std::optional<double> number_max_value_;
     std::optional<size_t> max_length_;
@@ -532,7 +532,7 @@ public:
             owned_json.reset(std::get<cJSON*>(return_value));
         }
 
-        // 返回结果
+        // Call result.
         CJsonUniquePtr result(cJSON_CreateObject());
         CJsonUniquePtr content(cJSON_CreateArray());
         if (result == nullptr || content == nullptr) {

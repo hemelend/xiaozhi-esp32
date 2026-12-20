@@ -12,7 +12,7 @@
 #define AUDIO_I2S_GPIO_DIN  GPIO_NUM_6
 #define AUDIO_I2S_GPIO_DOUT GPIO_NUM_8
 
-// IO1 低电平使能板载音频，需在板级初始化时立刻拉低
+// Define the AUDIO_PA_ENABLE_PIN configuration value.
 #define AUDIO_PA_ENABLE_PIN      GPIO_NUM_1
 #define AUDIO_CODEC_PA_PIN       GPIO_NUM_NC
 #define AUDIO_CODEC_I2C_SCL_PIN  GPIO_NUM_15
@@ -24,7 +24,7 @@
 #define VOLUME_UP_BUTTON_GPIO   GPIO_NUM_NC
 #define VOLUME_DOWN_BUTTON_GPIO GPIO_NUM_NC
 
-// 4 线 SPI 接口的 ST7796S 显示屏
+// Define the DISPLAY_SPI_SCK_PIN configuration value.
 #define DISPLAY_SPI_SCK_PIN  GPIO_NUM_12
 #define DISPLAY_SPI_MOSI_PIN GPIO_NUM_11
 #define DISPLAY_SPI_MISO_PIN GPIO_NUM_13
@@ -49,7 +49,7 @@
 #define DISPLAY_OFFSET_X 0
 #define DISPLAY_OFFSET_Y 0
 
-// FT6336U 电容触摸屏，与 ES8311、扩展 I2C 共用总线
+// Define the TOUCH_RST_PIN configuration value.
 #define TOUCH_RST_PIN GPIO_NUM_18
 #define TOUCH_INT_PIN GPIO_NUM_17
 

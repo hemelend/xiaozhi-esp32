@@ -16,7 +16,7 @@
 
 #define TAG "QuandongS3DevBoard_3.5"
 
-// ---- 电容触摸屏，I2C 地址 0x55 ----
+// Define the TOUCH_REG_INFO configuration value.
 #define TOUCH_REG_INFO        0x0010
 #define TOUCH_REG_MAX_TOUCHES 0x0009
 #define TOUCH_REG_POINT0      0x0014
@@ -51,7 +51,7 @@ static void touchpad_read(lv_indev_t*, lv_indev_data_t* data) {
                 if (buf[i * 7] & 0x80) {
                     int16_t x = ((buf[i * 7] & 0x3F) << 8) | buf[i * 7 + 1];
                     int16_t y = ((buf[i * 7 + 2] & 0x3F) << 8) | buf[i * 7 + 3];
-                    // 抖动小于 4 像素时忽略，避免点击时产生多余滚动
+                    // Set dx to x - last_x, dy = y - last_y.
                     int16_t dx = x - last_x, dy = y - last_y;
                     if (dx > 3 || dx < -3 || dy > 3 || dy < -3) {
                         last_x = x;
@@ -65,7 +65,7 @@ static void touchpad_read(lv_indev_t*, lv_indev_data_t* data) {
     }
 }
 
-// ---- ST77922 厂家自定义初始化序列 ----
+// Declare the const value.
 static const st77922_lcd_init_cmd_t lcd_init_cmds[] = {
 {0xF1, (uint8_t []){0x00}, 1, 0},
     {0x60, (uint8_t []){0x00, 0x00, 0x00}, 3, 0},
@@ -132,7 +132,7 @@ static const st77922_lcd_init_cmd_t lcd_init_cmds[] = {
     {0x35, (uint8_t []){0x01}, 1, 20},
 };
 
-// ---- ST77922 要求刷新区按 4 像素对齐 ----
+// Call st77922_rounder_cb.
 static void st77922_rounder_cb(lv_event_t* e) {
     lv_area_t* area = (lv_area_t*)lv_event_get_param(e);
     area->x1 = (area->x1 >> 2) << 2;
@@ -284,7 +284,7 @@ private:
         gpio_set_level(TOUCH_RST_PIN, 1);
         vTaskDelay(pdMS_TO_TICKS(100));
 
-        // 读取触摸屏支持的最大触点数
+        // Declare the max pts value.
         uint8_t max_pts;
         if (touch_i2c_read(TOUCH_REG_MAX_TOUCHES, &max_pts, 1) == ESP_OK && max_pts > 0 &&
             max_pts <= 5) {
@@ -299,7 +299,7 @@ private:
     }
 
     void InitializeButtons() {
-        //启动期间按下 BOOT 进入配网，否则切换对话状态
+        // Call OnClick.
         boot_button_.OnClick([this]() {
             auto& app = Application::GetInstance();
             if (app.GetDeviceState() == kDeviceStateStarting) {

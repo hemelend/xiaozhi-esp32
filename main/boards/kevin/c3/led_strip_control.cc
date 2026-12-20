@@ -23,9 +23,9 @@ StripColor LedStripControl::RGBToColor(int red, int green, int blue) {
 
 LedStripControl::LedStripControl(CircularStrip* led_strip) 
     : led_strip_(led_strip) {
-    // 从设置中读取亮度等级
+    // Call settings.
     Settings settings("led_strip");
-    brightness_level_ = settings.GetInt("brightness", 4);  // 默认等级4
+    brightness_level_ = settings.GetInt("brightness", 4);  // Set brightness level  to settings.GetInt("brightness", 4).
     led_strip_->SetBrightness(LevelToBrightness(brightness_level_), 4);
 
     auto& mcp_server = McpServer::GetInstance();
@@ -45,7 +45,7 @@ LedStripControl::LedStripControl(CircularStrip* led_strip)
             brightness_level_ = level;
             led_strip_->SetBrightness(LevelToBrightness(brightness_level_), 4);
 
-            // 保存设置
+            // SaveSet
             Settings settings("led_strip", true);
             settings.SetInt("brightness", brightness_level_);
 

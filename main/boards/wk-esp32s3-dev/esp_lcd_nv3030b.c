@@ -188,10 +188,10 @@ static esp_err_t panel_nv3030b_reset(esp_lcd_panel_t *panel)
     return ESP_OK;
 }
 
-// Modified by MakerM0 
+// Modified by MakerM0
 // Driver: nv3030b, 0.85'TFT
 static const nv3030b_lcd_init_cmd_t vendor_specific_init_default[] = {
-//  {cmd, { data }, data_size, delay_ms}
+// {cmd, { data }, data_size, delay_ms}
     {0xFD, (uint8_t[]){0x06,0x08}, 2, 0},
     {0x61, (uint8_t[]){0x07,0x04}, 2, 0},
     {0x62, (uint8_t[]){0x00,0x44,0x45}, 3, 0},
@@ -221,7 +221,7 @@ static const nv3030b_lcd_init_cmd_t vendor_specific_init_default[] = {
     {0xFD, (uint8_t[]){0xFA,0xFC}, 2, 0},
     {0x3A, (uint8_t[]){0x05}, 1, 0},
     {0x35, (uint8_t[]){0x00}, 1, 0},
-    // 方向控制，根据 USE_HORIZONTAL 设置
+    // Configure the x36 behavior.
     {0x36, (uint8_t[]){0x08}, 1, 0},
 
     {0x21, NULL, 0, 0},

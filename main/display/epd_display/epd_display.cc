@@ -246,7 +246,7 @@ void EpdDisplay::EPD_Init() {
     EPD_SendData(((Height - 1) >> 8) & 0xFF);
     EPD_SendData(0x00);
 
-    EPD_SendCommand(0x0C);  // Softstart  
+    EPD_SendCommand(0x0C);  // Softstart
     EPD_SendData(0xD7);
     EPD_SendData(0xD6);
     EPD_SendData(0x9D);
@@ -254,9 +254,9 @@ void EpdDisplay::EPD_Init() {
     EPD_SendCommand(0x2C);  // VCOM Voltage
     EPD_SendData(0x9A);
 
-    EPD_SendCommand(0x3A);  // Dummy Line   
+    EPD_SendCommand(0x3A);  // Dummy Line
     EPD_SendData(0x1A);
-    EPD_SendCommand(0x3B);  // Gate time 
+    EPD_SendCommand(0x3B);  // Gate time
     EPD_SendData(0X08);
 
     EPD_SendCommand(0x11);  // Data entry mode

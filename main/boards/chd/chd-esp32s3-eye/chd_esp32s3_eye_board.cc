@@ -80,7 +80,7 @@ private:
         boot_button_.OnMultipleClick([this]() {
             ESP_LOGD(TAG, "OnMultipleClick");
             auto& app = Application::GetInstance();
-            if (app.GetDeviceState() == kDeviceStateWifiConfiguring) {      // 测试相机，测试完要重启一次
+            if (app.GetDeviceState() == kDeviceStateWifiConfiguring) {      // Set if (app.GetDeviceState() to = kDeviceStateWifiConfiguring) {.
                 if (camera_&& camera_->Capture()) {
                     ESP_LOGI(TAG, "chd camera capture OK");
                 }
@@ -99,7 +99,7 @@ private:
         esp_lcd_panel_io_handle_t panel_io = nullptr;
         esp_lcd_panel_handle_t panel = nullptr;
 
-        // 液晶屏控制IO初始化
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install panel IO");
         esp_lcd_panel_io_spi_config_t io_config = {};
         io_config.cs_gpio_num = DISPLAY_CS_GPIO;
@@ -111,7 +111,7 @@ private:
         io_config.lcd_param_bits = 8;
         ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI3_HOST, &io_config, &panel_io));
 
-        // 初始化液晶屏驱动芯片
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install LCD driver");
 
         esp_lcd_panel_dev_config_t panel_config = {};
@@ -155,7 +155,7 @@ private:
             .frame_size   = FRAMESIZE_VGA,//FRAMESIZE_240X240,
 
             // .pixel_format = PIXFORMAT_JPEG,
-            // .frame_size   = FRAMESIZE_QXGA,     // 2048x1536 FRAMESIZE_UXGA,     // 1600x1200  FRAMESIZE_UXGA,     // 1600x1200        FRAMESIZE_QVGA,     // 320x240
+            // .frame_size = FRAMESIZE_QXGA, // 2048x1536 FRAMESIZE_UXGA, // 1600x1200 FRAMESIZE_UXGA, // 1600x1200 FRAMESIZE_QVGA, // 320x240
             .jpeg_quality = 8,
             .fb_count     = 1,
             .fb_location  = CAMERA_FB_IN_PSRAM,
@@ -179,12 +179,12 @@ private:
             s->set_saturation(s, -2);  // lower the saturation
         }
 
-        Settings settings("chd_esp_eye", false); // 考虑有的批次摄像头需要翻转
+        Settings settings("chd_esp_eye", false); // Call settings.
         bool camera_flipped = static_cast<bool>(settings.GetInt("camera-flipped", 0));
         camera_->SetHMirror(camera_flipped);
         camera_->SetVFlip(camera_flipped);
 
-        camera_fb_t *fb = esp_camera_fb_get(); // 第一帧的数据不使用
+        camera_fb_t *fb = esp_camera_fb_get(); // Set fb to esp_camera_fb_get().
         if (fb) {
             ESP_LOGI(TAG, "chd camera fb get OK");
             esp_camera_fb_return(fb);
@@ -199,7 +199,7 @@ private:
 
         mcp_server.AddTool("self.camera.set_camera_flipped", "翻转摄像头图像方向", PropertyList(), [this](const PropertyList& properties) -> ReturnValue {
             Settings settings("chd_esp_eye", true);
-            // 考虑到部分复刻使用了不可动摄像头的设计，默认启用翻转
+            // Set flipped to !static_cast<bool>(settings.GetInt("camera-flipped", 0)).
             bool flipped = !static_cast<bool>(settings.GetInt("camera-flipped", 0));
             camera_->SetHMirror(flipped);
             camera_->SetVFlip(flipped);

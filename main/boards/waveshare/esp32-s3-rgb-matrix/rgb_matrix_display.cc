@@ -15,7 +15,7 @@
 #include "emoji_collection.h"
 #include "hub75.h"
 
-// 声明中文字体
+// Call LV_FONT_DECLARE.
 LV_FONT_DECLARE(font_noto_sans_basic_14_1);
 LV_FONT_DECLARE(BUILTIN_ICON_FONT);
 LV_FONT_DECLARE(font_material_symbols_30_4);
@@ -111,7 +111,7 @@ std::string TransformMessageText(const char* role, const char* content) {
     return content;
 }
 
-// 重新映射状态文本，将原始文本更换为更简短的文本
+// Call RemapStatusText.
 const char* RemapStatusText(const char* text) {
     if (text == nullptr) {
         return nullptr;
@@ -271,11 +271,11 @@ void CustomMatrixDisplay::SetupUI() {
     const int ui_width_px = width_;
     const int ui_height_px = height_;
 
-    // 屏幕根对象：全黑背景
+    // Set screen to lv_screen_active().
     auto* screen = lv_screen_active();
     lv_obj_set_style_bg_color(screen, lv_color_black(), 0);
 
-    // 主容器：承载所有控件
+    // Set main container  to lv_obj_create(screen).
     main_container_ = lv_obj_create(screen);
     lv_obj_set_size(main_container_, ui_width_px, ui_height_px);
     lv_obj_set_style_bg_color(main_container_, lv_color_black(), 0);
@@ -283,14 +283,14 @@ void CustomMatrixDisplay::SetupUI() {
     lv_obj_set_style_pad_all(main_container_, 0, 0);
     lv_obj_center(main_container_);
 
-    // 左上角：WiFi 图标（UpdateStatusBar 更新内容）
+    // Set network label  to lv_label_create(main_container_).
     network_label_ = lv_label_create(main_container_);
     lv_label_set_text(network_label_, "");
     lv_obj_set_style_text_font(network_label_, &BUILTIN_ICON_FONT, 0);
     lv_obj_set_style_text_color(network_label_, lv_color_white(), 0);
     lv_obj_align(network_label_, LV_ALIGN_TOP_LEFT, 0, 0);
 
-    // 右上角：状态文本 + 时间
+    // Set status label  to lv_label_create(main_container_).
     status_label_ = lv_label_create(main_container_);
     lv_obj_set_size(status_label_, ui_width_px - 16, 16);
     lv_label_set_long_mode(status_label_, LV_LABEL_LONG_CLIP);
@@ -301,7 +301,7 @@ void CustomMatrixDisplay::SetupUI() {
     status_text_ = "初始化";
     RefreshStatusLabelLocked();
 
-    // 底部滚动文本：SetChatMessage 使用
+    // Set message label  to lv_label_create(main_container_).
     message_label_ = lv_label_create(main_container_);
     lv_obj_set_width(message_label_, ui_width_px);
     lv_label_set_long_mode(message_label_, LV_LABEL_LONG_SCROLL_CIRCULAR);
@@ -311,7 +311,7 @@ void CustomMatrixDisplay::SetupUI() {
     lv_obj_align(message_label_, LV_ALIGN_BOTTOM_MID, 0, 0);
     lv_label_set_text(message_label_, "hi 小智");
 
-    // Emoji 图片：SetEmotion 使用
+    // Set emoji image  to lv_image_create(main_container_).
     emoji_image_ = lv_image_create(main_container_);
     lv_obj_align(emoji_image_, LV_ALIGN_CENTER, 0, -1);
     lv_obj_add_flag(emoji_image_, LV_OBJ_FLAG_HIDDEN);
@@ -338,7 +338,7 @@ bool CustomMatrixDisplay::SetEmotion(const char* emotion) {
         return false;
     }
 
-    // 尝试获取表情图片
+    // Set emoji lvgl image to nullptr.
     const LvglImage* emoji_lvgl_image = nullptr;
     if (emoji_collection_ && !UseBuiltInEmotionIcon(emotion)) {
         emoji_lvgl_image = emoji_collection_->GetEmojiImage(emotion);

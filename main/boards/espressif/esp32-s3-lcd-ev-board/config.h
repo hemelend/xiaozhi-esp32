@@ -16,12 +16,12 @@
 #define BSP_POWER_AMP_IO         (IO_EXPANDER_PIN_NUM_0)
 #define AUDIO_CODEC_PA_PIN       GPIO_NUM_NC
 
-//如果开发板是V1.4 IO 定义为
+// Apply this block when esp32 s3 lcd ev board v1 4 is configured.
 #ifdef CONFIG_ESP32_S3_LCD_EV_BOARD_V1_4
     #define AUDIO_CODEC_I2C_SDA_PIN  GPIO_NUM_8
     #define AUDIO_CODEC_I2C_SCL_PIN  GPIO_NUM_18
 #endif
-//如果开发板是V1.5 IO 定义为
+// Apply this block when esp32 s3 lcd ev board v1 5 is configured.
 #ifdef CONFIG_ESP32_S3_LCD_EV_BOARD_V1_5
     #define AUDIO_CODEC_I2C_SDA_PIN  GPIO_NUM_47
     #define AUDIO_CODEC_I2C_SCL_PIN  GPIO_NUM_48

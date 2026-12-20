@@ -8,18 +8,18 @@
  * the GPLv3 SCServo_lib.
  *
  * Protocol (Dynamixel 1.0-compatible half-duplex UART, 1 Mbps default):
- *   Packet:  0xFF 0xFF ID LEN INST PARAMS... CHK
- *   CHK = ~(ID + LEN + INST + Σ PARAMS) & 0xFF
+ * Packet: 0xFF 0xFF ID LEN INST PARAMS... CHK
+ * CHK = ~(ID + LEN + INST + Σ PARAMS) & 0xFF
  *
  * Register map references (all from the public SCS0009 / SCSCL datasheet):
- *   0x21 (33)  Operation mode      — 0=Position, 1=PWM
- *   0x28 (40)  Torque enable       — 0=off, 1=on
- *   0x2A (42)  Goal position L/H   — u16 (0..1023)
- *   0x2C (44)  Goal time L/H       — u16 (ms)
- *   0x2E (46)  Goal speed L/H      — u16 (also used as PWM target in PWM mode,
- *                                          bit 10 = direction)
- *   0x38 (56)  Present position L/H — u16
- *   0x42 (66)  Moving               — u8 (1 = still moving)
+ * 0x21 (33) Operation mode — 0=Position, 1=PWM
+ * 0x28 (40) Torque enable — 0=off, 1=on
+ * 0x2A (42) Goal position L/H — u16 (0..1023)
+ * 0x2C (44) Goal time L/H — u16 (ms)
+ * 0x2E (46) Goal speed L/H — u16 (also used as PWM target in PWM mode,
+ * bit 10 = direction)
+ * 0x38 (56) Present position L/H — u16
+ * 0x42 (66) Moving — u8 (1 = still moving)
  *
  * Safety: every WritePos / WritePWM clamps its inputs to physical limits
  * before sending, so a caller that forgets to clamp can't drive the servo
@@ -62,7 +62,7 @@ private:
     bool        _ready = false;
 
     // Build & send a WRITE_DATA packet (INST=0x03). data may be nullptr if
-    // n == 0.  Returns 0 on ACK, -1 on bus error.
+    // n == 0. Returns 0 on ACK, -1 on bus error.
     int write_reg(uint8_t id, uint8_t addr, const uint8_t* data, uint8_t n);
 
     // Build & send a READ_DATA packet (INST=0x02). Reads n bytes into out.

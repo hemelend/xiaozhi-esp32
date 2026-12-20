@@ -15,30 +15,30 @@
 class Blufi {
 public:
     /**
-     * @brief Get the singleton instance of the Blufi class.
-     */
+ * @brief Get the singleton instance of the Blufi class.
+ */
     static Blufi &GetInstance();
 
     /**
-     * @brief Start WiFi scan for Blufi provisioning
-     * This method intelligently handles WiFi scanning based on current WiFi state:
-     * - If WiFi config mode is active, it uses the existing scan results from WifiConfigurationAp
-     * - Otherwise, it performs a dedicated scan without interfering with normal WiFi operations
-     * @return true if a scan was started (or was already in progress); false on failure.
-     */
+ * @brief Start WiFi scan for Blufi provisioning
+ * This method intelligently handles WiFi scanning based on current WiFi state:
+ * - If WiFi config mode is active, it uses the existing scan results from WifiConfigurationAp
+ * - Otherwise, it performs a dedicated scan without interfering with normal WiFi operations
+ * @return true if a scan was started (or was already in progress); false on failure.
+ */
     bool start_wifi_scan();
 
     /**
-     * @brief Initializes the Bluetooth controller, host, and Blufi profile.
-     * This is the main entry point to start the Blufi process.
-     * @return ESP_OK on success, otherwise an error code.
-     */
+ * @brief Initializes the Bluetooth controller, host, and Blufi profile.
+ * This is the main entry point to start the Blufi process.
+ * @return ESP_OK on success, otherwise an error code.
+ */
     esp_err_t init();
 
     /**
-     * @brief Deinitializes Blufi and the Bluetooth stack.
-     * @return ESP_OK on success, otherwise an error code.
-     */
+ * @brief Deinitializes Blufi and the Bluetooth stack.
+ * @return ESP_OK on success, otherwise an error code.
+ */
     esp_err_t deinit();
 
     // Delete copy constructor and assignment operator for singleton

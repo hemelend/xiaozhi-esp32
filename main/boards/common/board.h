@@ -50,8 +50,8 @@ class AudioCodec;
 class Display;
 class Board {
 private:
-    Board(const Board&) = delete; // 禁用拷贝构造函数
-    Board& operator=(const Board&) = delete; // 禁用赋值操作
+    Board(const Board&) = delete; // Call Board.
+    Board& operator=(const Board&) = delete; // Set operator to (const Board&) = delete.
 
 protected:
     Board();
@@ -61,7 +61,7 @@ protected:
     // on which network stack a board happens to be built on.
     void AddSystemStatus(cJSON* root);
 
-    // 软件生成的设备唯一标识
+    // Declare the uuid  value.
     std::string uuid_;
 
 public:

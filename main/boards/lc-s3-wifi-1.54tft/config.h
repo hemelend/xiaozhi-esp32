@@ -4,7 +4,7 @@
 #include <driver/gpio.h>
 #include <driver/uart.h>
 
-// 音频配置
+// audioConfigure
 #define AUDIO_INPUT_SAMPLE_RATE 24000
 #define AUDIO_OUTPUT_SAMPLE_RATE 24000
 
@@ -19,13 +19,13 @@
 #define AUDIO_CODEC_I2C_SCL_PIN GPIO_NUM_6
 #define AUDIO_CODEC_ES8311_ADDR ES8311_CODEC_DEFAULT_ADDR
 
-// 按钮配置
+// Define the BUILTIN_LED_GPIO configuration value.
 #define BUILTIN_LED_GPIO GPIO_NUM_46
 #define BOOT_BUTTON_GPIO GPIO_NUM_0
 #define VOLUME_UP_BUTTON_GPIO GPIO_NUM_40
 #define VOLUME_DOWN_BUTTON_GPIO GPIO_NUM_39
 
-// 显示屏配置
+// Define the DISPLAY_WIDTH configuration value.
 #define DISPLAY_WIDTH 240
 #define DISPLAY_HEIGHT 240
 #define DISPLAY_MIRROR_X false
@@ -46,7 +46,7 @@
 #define DISPLAY_BACKLIGHT_PIN GPIO_NUM_21
 #define DISPLAY_BACKLIGHT_OUTPUT_INVERT false
 
-// 扩展
+// Define the RELAY_LED configuration value.
 #define RELAY_LED GPIO_NUM_17
 
 #endif  // _BOARD_CONFIG_H_

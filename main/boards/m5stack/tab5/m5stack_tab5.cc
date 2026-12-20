@@ -62,12 +62,12 @@ public:
         WriteReg(PI4IO_REG_CHIP_RESET, 0xFF);
         uint8_t data = ReadReg(PI4IO_REG_CHIP_RESET);
         WriteReg(PI4IO_REG_IO_DIR, 0b01111111);      // 0: input 1: output
-        WriteReg(PI4IO_REG_OUT_H_IM, 0b00000000);    // 使用到的引脚关闭 High-Impedance
+        WriteReg(PI4IO_REG_OUT_H_IM, 0b00000000);    // Call WriteReg.
         WriteReg(PI4IO_REG_PULL_SEL, 0b01111111);    // pull up/down select, 0 down, 1 up
         WriteReg(PI4IO_REG_PULL_EN, 0b01111111);     // pull up/down enable, 0 disable, 1 enable
-        WriteReg(PI4IO_REG_IN_DEF_STA, 0b10000000);  // P1, P7 默认高电平
-        WriteReg(PI4IO_REG_INT_MASK, 0b01111111);    // P7 中断使能 0 enable, 1 disable
-        WriteReg(PI4IO_REG_OUT_SET, 0b01110110);     // Output Port Register P1(SPK_EN), P2(EXT5V_EN), P4(LCD_RST), P5(TP_RST), P6(CAM)RST 输出高电平
+        WriteReg(PI4IO_REG_IN_DEF_STA, 0b10000000);  // Call WriteReg.
+        WriteReg(PI4IO_REG_INT_MASK, 0b01111111);    // Call WriteReg.
+        WriteReg(PI4IO_REG_OUT_SET, 0b01110110);     // Call WriteReg.
     }
 
     uint8_t ReadOutSet() { return ReadReg(PI4IO_REG_OUT_SET); }
@@ -80,12 +80,12 @@ public:
         WriteReg(PI4IO_REG_CHIP_RESET, 0xFF);
         uint8_t data = ReadReg(PI4IO_REG_CHIP_RESET);
         WriteReg(PI4IO_REG_IO_DIR, 0b10111001);      // 0: input 1: output
-        WriteReg(PI4IO_REG_OUT_H_IM, 0b00000110);    // 使用到的引脚关闭 High-Impedance
+        WriteReg(PI4IO_REG_OUT_H_IM, 0b00000110);    // Call WriteReg.
         WriteReg(PI4IO_REG_PULL_SEL, 0b10111001);    // pull up/down select, 0 down, 1 up
         WriteReg(PI4IO_REG_PULL_EN, 0b11111001);     // pull up/down enable, 0 disable, 1 enable
-        WriteReg(PI4IO_REG_IN_DEF_STA, 0b01000000);  // P6 默认高电平
-        WriteReg(PI4IO_REG_INT_MASK, 0b10111111);    // P6 中断使能 0 enable, 1 disable
-        WriteReg(PI4IO_REG_OUT_SET, 0b10001001);     // Output Port Register P0(WLAN_PWR_EN), P3(USB5V_EN), P7(CHG_EN) 输出高电平
+        WriteReg(PI4IO_REG_IN_DEF_STA, 0b01000000);  // Call WriteReg.
+        WriteReg(PI4IO_REG_INT_MASK, 0b10111111);    // Call WriteReg.
+        WriteReg(PI4IO_REG_OUT_SET, 0b10001001);     // Call WriteReg.
     }
 
     uint8_t ReadOutSet() { return ReadReg(PI4IO_REG_OUT_SET); }
@@ -255,7 +255,7 @@ private:
                 .disable_control_phase = 1,
             }
 	    };
-        tp_io_config.dev_addr = ESP_LCD_TOUCH_IO_I2C_GT911_ADDRESS_BACKUP; // 更改 GT911 地址 
+        tp_io_config.dev_addr = ESP_LCD_TOUCH_IO_I2C_GT911_ADDRESS_BACKUP; // Set dev addr to ESP_LCD_TOUCH_IO_I2C_GT911_ADDRESS_BACKUP.
         tp_io_config.scl_speed_hz = 100000;
         esp_lcd_new_panel_io_i2c(i2c_bus_, &tp_io_config, &tp_io_handle);
         esp_lcd_touch_new_i2c_gt911(tp_io_handle, &tp_cfg, &touch_);
@@ -608,7 +608,7 @@ public:
         if (pi4ioe2_) {
             uint8_t value = pi4ioe2_->ReadOutSet();
             if (en) {
-                clrbit(value, 5);  // P5 = CHG_QC_EN (低电平使能)
+                clrbit(value, 5);  // Call clrbit.
             } else {
                 setbit(value, 5);
             }

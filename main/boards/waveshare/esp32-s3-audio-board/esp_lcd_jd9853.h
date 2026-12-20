@@ -31,29 +31,29 @@ typedef struct {
 /**
  * @brief LCD panel vendor configuration.
  *
- * @note  This structure needs to be passed to the `vendor_config` field in `esp_lcd_panel_dev_config_t`.
+ * @note This structure needs to be passed to the `vendor_config` field in `esp_lcd_panel_dev_config_t`.
  *
  */
 typedef struct {
     const jd9853_lcd_init_cmd_t *init_cmds;     /*!< Pointer to initialization commands array. Set to NULL if using default commands.
-                                                 *   The array should be declared as `static const` and positioned outside the function.
-                                                 *   Please refer to `vendor_specific_init_default` in source file.
-                                                 */
+ * The array should be declared as `static const` and positioned outside the function.
+ * Please refer to `vendor_specific_init_default` in source file.
+ */
     uint16_t init_cmds_size;                    /*<! Number of commands in above array */
 } jd9853_vendor_config_t;
 
 /**
  * @brief Create LCD panel for model jd9853
  *
- * @note  Vendor specific initialization can be different between manufacturers, should consult the LCD supplier for initialization sequence code.
+ * @note Vendor specific initialization can be different between manufacturers, should consult the LCD supplier for initialization sequence code.
  *
  * @param[in] io LCD panel IO handle
  * @param[in] panel_dev_config general panel device configuration
  * @param[out] ret_panel Returned LCD panel handle
  * @return
- *          - ESP_ERR_INVALID_ARG   if parameter is invalid
- *          - ESP_ERR_NO_MEM        if out of memory
- *          - ESP_OK                on success
+ * - ESP_ERR_INVALID_ARG if parameter is invalid
+ * - ESP_ERR_NO_MEM if out of memory
+ * - ESP_OK on success
  */
 esp_err_t esp_lcd_new_panel_jd9853(const esp_lcd_panel_io_handle_t io, const esp_lcd_panel_dev_config_t *panel_dev_config, esp_lcd_panel_handle_t *ret_panel);
 

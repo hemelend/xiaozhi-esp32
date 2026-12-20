@@ -195,7 +195,7 @@ typedef struct {
 } lcd_init_cmd_t;
 
 static const ili9486_lcd_init_cmd_t vendor_specific_init_default[] = {
-//  {cmd, { data }, data_size, delay_ms}
+// {cmd, { data }, data_size, delay_ms}
 
     {0xF9, (uint8_t []){0x00, 0x08}, 2, 0},
 
@@ -204,9 +204,9 @@ static const ili9486_lcd_init_cmd_t vendor_specific_init_default[] = {
     {0xC1, (uint8_t []){0x45, 0x00}, 2, 0},
 
     // Normal mode, increase can change the display quality, while increasing power consumption
-    {0xC2, (uint8_t []){0x33}, 1, 0},   //  Power/Reset on default
+    {0xC2, (uint8_t []){0x33}, 1, 0},   // Power/Reset on default
 
-    {0xC5, (uint8_t []){0x00, 0x28}, 2, 0}, //VCM_REG[7:0]. <=0X80. //  VCOM control
+    {0xC5, (uint8_t []){0x00, 0x28}, 2, 0}, //VCM_REG[7:0]. <=0X80. // VCOM control
  
     {0xB1, (uint8_t []){0xA0, 0x11}, 2, 0}, // Sets the frame frequency of full color normal mode, 0XB0 =70HZ, <=0XB0.0xA0=62HZ
  

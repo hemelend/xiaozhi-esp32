@@ -89,7 +89,7 @@
         .max_transfer_sz = max_trans_sz,                                          \
     }
 
-// SD卡
+// Define the BSP_SD_CLK configuration value.
 #define BSP_SD_CLK GPIO_NUM_48
 #define BSP_SD_CMD GPIO_NUM_45
 #define BSP_SD_D0 GPIO_NUM_47

@@ -6,9 +6,9 @@
  * convention, which the panel IO layer expects to receive pre-packed in a
  * 32-bit command word:
  *
- *   parameters : 0x02 << 24 | cmd << 8   command and address on one line
- *   pixels     : 0x32 << 24 | 0x3C << 8  command and address on one line,
- *                                        payload on four
+ * parameters : 0x02 << 24 | cmd << 8 command and address on one line
+ * pixels : 0x32 << 24 | 0x3C << 8 command and address on one line,
+ * payload on four
  *
  * The init table and the 0x3C ("write memory continue") framing are taken from
  * Arduino_GFX's Arduino_NV3041A, which is what the vendor demo for this panel

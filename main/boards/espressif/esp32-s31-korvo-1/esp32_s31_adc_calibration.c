@@ -1,13 +1,4 @@
-/*
- * SPDX-FileCopyrightText: 2026 Espressif Systems (Shanghai) CO LTD
- *
- * SPDX-License-Identifier: Apache-2.0
- *
- * 移植自官方 esp-dev-kits ESP32-S31-Korvo-1 factory demo BSP
- * （examples/common_components/esp32_s31_korvo）
- * ESP32-S31 SAR ADC 软件校准：通过内部校准寄存器计算各位权重，
- * 使无硬件校准方案的 S31 也能得到准确的电压读数。
- */
+/* Include stdbool.h. */
 
 #include <stdbool.h>
 #include <inttypes.h>

@@ -1,7 +1,7 @@
 
 #pragma once
 
-//关于开发板和屏幕的资料参考
+// Define the GC9503V_LCD_H_RES configuration value.
 //https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-lcd-ev-board/user_guide.html
 
 #define GC9503V_LCD_H_RES 480
@@ -33,12 +33,12 @@
 
 #define GC9503V_PIN_NUM_DATA5 GPIO_NUM_21  // G0
 
-//如果开发板是V1.4 IO 定义为
+// Apply this block when esp32 s3 lcd ev board v1 4 is configured.
 #ifdef CONFIG_ESP32_S3_LCD_EV_BOARD_V1_4
     #define GC9503V_PIN_NUM_DATA6 GPIO_NUM_47  // G1
     #define GC9503V_PIN_NUM_DATA7 GPIO_NUM_48  // G2
 #endif
-//如果开发板是V1.5 IO 定义为
+// Apply this block when esp32 s3 lcd ev board v1 5 is configured.
 #ifdef CONFIG_ESP32_S3_LCD_EV_BOARD_V1_5
     #define GC9503V_PIN_NUM_DATA6  GPIO_NUM_8  // G1
     #define GC9503V_PIN_NUM_DATA7  GPIO_NUM_18  // G2

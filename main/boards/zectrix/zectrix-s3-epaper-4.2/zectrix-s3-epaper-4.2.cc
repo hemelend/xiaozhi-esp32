@@ -21,15 +21,9 @@
 
 #define TAG "zectrix_s3_epaper_4_2"
 
-/**
- * @brief 检测双按钮（上翻页+下翻页）同时按下，切换OTA启动分区
- * 
- * 在设备启动早期检测GPIO39和GPIO18是否同时被按下（持续500ms），
- * 如果检测到则切换到另一个OTA分区并重启设备。
- * 用于在小智固件和Zectrix固件之间切换。
- */
+/* Implement CheckDualButtonForOtaSwitch. */
 static void CheckDualButtonForOtaSwitch() {
-    // 配置按钮GPIO为输入，启用上拉
+    // Set io conf to {}.
     gpio_config_t io_conf = {};
     io_conf.intr_type = GPIO_INTR_DISABLE;
     io_conf.mode = GPIO_MODE_INPUT;
@@ -38,45 +32,45 @@ static void CheckDualButtonForOtaSwitch() {
     io_conf.pull_up_en = GPIO_PULLUP_ENABLE;
     gpio_config(&io_conf);
 
-    // 等待GPIO稳定
+    // Call vTaskDelay.
     vTaskDelay(pdMS_TO_TICKS(50));
 
-    // 检测两个按钮是否同时按下（低电平有效）
+    // Set up pressed to (gpio_get_level(TODO_UP_BUTTON_GPIO) == 0).
     bool up_pressed = (gpio_get_level(TODO_UP_BUTTON_GPIO) == 0);
     bool down_pressed = (gpio_get_level(TODO_DOWN_BUTTON_GPIO) == 0);
 
     if (up_pressed && down_pressed) {
         ESP_LOGI(TAG, "Dual buttons detected, waiting for confirmation...");
         
-        // 等待500ms确认不是误触
+        // Call vTaskDelay.
         vTaskDelay(pdMS_TO_TICKS(500));
         
-        // 再次检查按钮状态
+        // Set up pressed to (gpio_get_level(TODO_UP_BUTTON_GPIO) == 0).
         up_pressed = (gpio_get_level(TODO_UP_BUTTON_GPIO) == 0);
         down_pressed = (gpio_get_level(TODO_DOWN_BUTTON_GPIO) == 0);
         
         if (up_pressed && down_pressed) {
             ESP_LOGI(TAG, "Dual button switch confirmed, switching OTA partition...");
             
-            // 获取当前运行的分区
+            // Call esp_ota_get_running_partition.
             const esp_partition_t *running_partition = esp_ota_get_running_partition();
             ESP_LOGI(TAG, "Current running partition: %s", running_partition->label);
             
-            // 获取下一个OTA分区
+            // Call esp_ota_get_next_update_partition.
             const esp_partition_t *next_partition = esp_ota_get_next_update_partition(NULL);
             
             if (next_partition != NULL) {
                 ESP_LOGI(TAG, "Switching to partition: %s", next_partition->label);
                 
-                // 设置下一个启动分区
+                // Set err to esp_ota_set_boot_partition(next_partition).
                 esp_err_t err = esp_ota_set_boot_partition(next_partition);
                 if (err == ESP_OK) {
                     ESP_LOGI(TAG, "Boot partition set successfully, rebooting in 2 seconds...");
                     
-                    // 延迟2秒让用户看到日志
+                    // Call vTaskDelay.
                     vTaskDelay(pdMS_TO_TICKS(2000));
                     
-                    // 重启设备
+                    // Call esp_restart.
                     esp_restart();
                 } else {
                     ESP_LOGE(TAG, "Failed to set boot partition: %s", esp_err_to_name(err));
@@ -89,7 +83,7 @@ static void CheckDualButtonForOtaSwitch() {
         }
     }
     
-    // 恢复GPIO为高阻态，让Button类重新配置
+    // Call gpio_reset_pin.
     gpio_reset_pin(TODO_UP_BUTTON_GPIO);
     gpio_reset_pin(TODO_DOWN_BUTTON_GPIO);
 }
@@ -301,7 +295,7 @@ public:
         : boot_button_(BOOT_BUTTON_GPIO),
           up_button_(TODO_UP_BUTTON_GPIO),
           down_button_(TODO_DOWN_BUTTON_GPIO) {
-        // 在最早期检测双按钮切换OTA分区
+        // Call CheckDualButtonForOtaSwitch.
         CheckDualButtonForOtaSwitch();
         
         Power_Init();

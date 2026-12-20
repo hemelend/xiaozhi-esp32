@@ -15,10 +15,10 @@ struct KeyValue {
 };
 
 // 4x14 keyboard matrix mapping (based on M5Cardputer-UserDemo)
-// Row 0: `   1   2   3   4   5   6   7   8   9   0   -   =   Del
-// Row 1: Tab Q   W   E   R   T   Y   U   I   O   P   [   ]   Backslash
-// Row 2: Shift CapsLk A  S   D   F   G   H   J   K   L   ;   '   Enter
-// Row 3: Ctrl Opt Alt Z   X   C   V   B   N   M   ,   .   /   Space
+// Row 0: ` 1 2 3 4 5 6 7 8 9 0 - = Del
+// Row 1: Tab Q W E R T Y U I O P [ ] Backslash
+// Row 2: Shift CapsLk A S D F G H J K L ; ' Enter
+// Row 3: Ctrl Opt Alt Z X C V B N M , . / Space
 static const KeyValue KEY_MAP[4][14] = {
     // Row 0
     {{"`", KC_GRAVE, "~", KC_GRAVE},

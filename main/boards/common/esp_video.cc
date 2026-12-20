@@ -121,7 +121,7 @@ EspVideo::EspVideo(const esp_video_init_config_t& config,
 
     const char* video_device_name = nullptr;
 
-    if (false) { /* 用于构建 else if */
+    if (false) { /* Apply this block when esp video enable mipi csi video device is configured. */
     }
 #if CONFIG_ESP_VIDEO_ENABLE_MIPI_CSI_VIDEO_DEVICE
     else if (config.csi != nullptr) {
@@ -215,7 +215,7 @@ EspVideo::EspVideo(const esp_video_init_config_t& config,
             case V4L2_PIX_FMT_RGB565X:  // byte-swapped to RGB565 in Capture()
                 return 1;
 #ifdef CONFIG_XIAOZHI_ENABLE_HARDWARE_JPEG_ENCODER
-            case V4L2_PIX_FMT_YUV420:  // 软件 JPEG 编码器不支持 YUV420 格式
+            case V4L2_PIX_FMT_YUV420:  // Handle this switch case.
                 return 2;
 #endif  // CONFIG_XIAOZHI_ENABLE_HARDWARE_JPEG_ENCODER
             case V4L2_PIX_FMT_YUYV:
@@ -298,7 +298,7 @@ EspVideo::EspVideo(const esp_video_init_config_t& config,
     frame_.height = setformat.fmt.pix.height;
 #endif
 
-    // 申请缓冲并mmap
+    // Set req to {}.
     struct v4l2_requestbuffers req = {};
     req.count = strcmp(video_device_name, ESP_VIDEO_MIPI_CSI_DEVICE_NAME) == 0 ? 2 : 1;
     req.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
@@ -354,7 +354,7 @@ EspVideo::EspVideo(const esp_video_init_config_t& config,
     }
 
 #ifdef CONFIG_ESP_VIDEO_ENABLE_ISP_VIDEO_DEVICE
-    // 当启用 ISP 时，ISP 需要一些照片来初始化参数，因此开启后后台拍摄5s照片并丢弃
+    // Call xTaskCreate.
     xTaskCreate(
         [](void* arg) {
             EspVideo* self = static_cast<EspVideo*>(arg);
@@ -462,7 +462,7 @@ bool EspVideo::Capture() {
             return false;
         }
         if (i == 2) {
-            // 保存帧副本到PSRAM
+            // Check this condition.
             if (frame_.data) {
                 heap_caps_free(frame_.data);
                 frame_.data = nullptr;
@@ -517,7 +517,7 @@ bool EspVideo::Capture() {
                     frame_.format = sensor_format_;
                     break;
                 case V4L2_PIX_FMT_YUV422P: {
-                    // 这个格式是 422 YUYV，不是 planer
+                    // Configure the frame  behavior.
                     frame_.format = V4L2_PIX_FMT_YUYV;
 #ifdef CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP
                     {
@@ -535,9 +535,9 @@ bool EspVideo::Capture() {
                     break;
                 }
                 case V4L2_PIX_FMT_RGB565X: {
-                    // 大端序的 RGB565 需要转换为小端序
-                    // 目前 esp_video 的大小端都会返回格式为 RGB565，不会返回格式为 RGB565X，此 case
-                    // 用于未来版本兼容
+                    // Set src16 to (uint16_t*)mmap_buffers_[buf.index].start.
+                    // Set src16 to (uint16_t*)mmap_buffers_[buf.index].start.
+                    // Set src16 to (uint16_t*)mmap_buffers_[buf.index].start.
                     auto src16 = (uint16_t*)mmap_buffers_[buf.index].start;
                     auto dst16 = (uint16_t*)frame_.data;
                     size_t pixel_count = (size_t)frame_.width * (size_t)frame_.height;
@@ -769,7 +769,7 @@ bool EspVideo::Capture() {
             srm_cfg.out.block_offset_y = 0;
             srm_cfg.out.srm_cm = PPA_SRM_COLOR_MODE_RGB565;
 
-            // 等比例缩放 1.0
+            // Configure the srm cfg behavior.
             srm_cfg.scale_x = 1.0f;
             srm_cfg.scale_y = 1.0f;
             srm_cfg.rotation_angle = ppa_angle;
@@ -804,7 +804,7 @@ bool EspVideo::Capture() {
         }
     }
 
-    // 显示预览图片
+    // Set display to Board::GetInstance().GetDisplay().
     auto display = Board::GetInstance().GetDisplay();
     if (display != nullptr) {
         if (!frame_.data) {
@@ -814,12 +814,12 @@ bool EspVideo::Capture() {
         uint16_t w = frame_.width;
         uint16_t h = frame_.height;
         size_t lvgl_image_size = frame_.len;
-        size_t stride = ((w * 2) + 3) & ~3;  // 4字节对齐
+        size_t stride = ((w * 2) + 3) & ~3;  // Set stride to ((w * 2) + 3) & ~3.
         lv_color_format_t color_format = LV_COLOR_FORMAT_RGB565;
         uint8_t* data = nullptr;
 
         switch (frame_.format) {
-            // LVGL 显示 YUV 系的图像似乎都有问题，暂时转换为 RGB565 显示
+            // Handle this switch case.
             case V4L2_PIX_FMT_YUYV:
             case V4L2_PIX_FMT_UYVY:
             case V4L2_PIX_FMT_YUV420:
@@ -876,7 +876,7 @@ bool EspVideo::Capture() {
                     return false;
                 }
                 memcpy(data, frame_.data, frame_.len);
-                lvgl_image_size = frame_.len;  // fallthrough 时兼顾 YUYV 与 RGB565
+                lvgl_image_size = frame_.len;  // Set e to frame_.len.
                 break;
 
 #ifdef CONFIG_XIAOZHI_CAMERA_ALLOW_JPEG_INPUT
@@ -958,26 +958,7 @@ bool EspVideo::SetVFlip(bool enabled) {
     return true;
 }
 
-/**
- * @brief 将摄像头捕获的图像发送到远程服务器进行AI分析和解释
- *
- * 该函数将当前摄像头缓冲区中的图像编码为JPEG格式，并通过HTTP POST请求
- * 以multipart/form-data的形式发送到指定的解释服务器。服务器将根据提供的
- * 问题对图像进行AI分析并返回结果。
- *
- * 实现特点：
- * - 使用独立线程编码JPEG，与主线程分离
- * - 采用分块传输编码(chunked transfer encoding)优化内存使用
- * - 通过队列机制实现编码线程和发送线程的数据同步
- * - 支持设备ID、客户端ID和认证令牌的HTTP头部配置
- *
- * @param question 要向AI提出的关于图像的问题，将作为表单字段发送
- * @return 成功时返回服务器的 JSON 响应，失败时返回可读错误信息
- *
- * @note 旧入口使用SetExplainUrl()配置，新入口显式接收本次调用的URL和token
- * @note 函数会等待之前的编码线程完成后再开始新的处理
- * @warning 如果摄像头缓冲区为空或网络连接失败，将返回错误信息
- */
+/* Call Explain. */
 std::expected<std::string, std::string> EspVideo::Explain(const std::string& question) {
     return Explain(question, explain_url_, explain_token_);
 }
@@ -989,7 +970,7 @@ std::expected<std::string, std::string> EspVideo::Explain(const std::string& que
         return std::unexpected("Image explain URL or token is not set");
     }
 
-    // 创建局部的 JPEG 队列, 40 entries is about to store 512 * 40 = 20480 bytes of JPEG data
+    // Set jpeg queue to xQueueCreate(40, sizeof(JpegChunk)).
     QueueHandle_t jpeg_queue = xQueueCreate(40, sizeof(JpegChunk));
     if (jpeg_queue == nullptr) {
         ESP_LOGE(TAG, "Failed to create JPEG queue");
@@ -1030,7 +1011,7 @@ std::expected<std::string, std::string> EspVideo::Explain(const std::string& que
         }
     });
 
-    // 构造multipart/form-data请求体
+    // Set boundary to "----ESP32_CAMERA_BOUNDARY".
     std::string boundary = "----ESP32_CAMERA_BOUNDARY";
     std::string body;
     body += "--" + boundary + "\r\n";
@@ -1040,7 +1021,7 @@ std::expected<std::string, std::string> EspVideo::Explain(const std::string& que
     body += "Content-Disposition: form-data; name=\"file\"; filename=\"camera.jpg\"\r\n";
     body += "Content-Type: image/jpeg\r\n\r\n";
 
-    // 服务器不支持分块上传，先收集完整JPEG再以Content-Length发送
+    // Set saw terminator to false.
     bool saw_terminator = false;
     size_t jpeg_size = 0;
     while (true) {

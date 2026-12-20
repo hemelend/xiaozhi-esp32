@@ -22,7 +22,7 @@ private:
     i2c_master_bus_handle_t i2c_bus_ = nullptr;
     LcdDisplay* display_ = nullptr;
 
-    // IO1 为音频使能引脚，低电平使能，需在初始化阶段就拉低
+    // Call InitializeAudioEnable.
     void InitializeAudioEnable() {
         gpio_config_t io_conf = {};
         io_conf.pin_bit_mask = (1ULL << AUDIO_PA_ENABLE_PIN);
@@ -81,7 +81,7 @@ private:
         panel_config.reset_gpio_num = DISPLAY_RST_PIN;
         panel_config.rgb_ele_order = DISPLAY_RGB_ORDER;
         panel_config.bits_per_pixel = 16;
-        // vendor_config 留空，使用组件内置的 ST7796 初始化序列
+        // Call ESP_ERROR_CHECK.
         ESP_ERROR_CHECK(esp_lcd_new_panel_st7796(panel_io, &panel_config, &panel));
 
         esp_lcd_panel_reset(panel);
@@ -128,7 +128,7 @@ private:
     }
 
     void InitializeButtons() {
-        // 与其它 quandong-s3-dev 变体一致：启动期间按下 BOOT 进入配网，否则切换对话状态
+        // Call OnClick.
         boot_button_.OnClick([this]() {
             auto& app = Application::GetInstance();
             if (app.GetDeviceState() == kDeviceStateStarting) {

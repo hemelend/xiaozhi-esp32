@@ -225,7 +225,7 @@ esp_err_t McpTools::SaveFirecrawlApiKey(const std::string& key) {
 void McpServer::AddCommonTools() {
     // *Important* To speed up the response time, we add the common tools to the beginning of
     // the tools list to utilize the prompt cache.
-    // **重要** 为了提升响应速度，我们把常用的工具放在前面，利用 prompt cache 的特性。
+    // Call decltype.
 
     // Backup the original tools list and restore it after adding the common tools.
     decltype(tools_) original_tools;
@@ -411,7 +411,7 @@ void McpServer::AddUserOnlyTools() {
 
                 ESP_LOGI(TAG, "Upload snapshot %u bytes to %s", jpeg_data.size(), url.c_str());
 
-                // 构造multipart/form-data请求体
+                // Set boundary to "----ESP32_SCREEN_SNAPSHOT_BOUNDARY".
                 std::string boundary = "----ESP32_SCREEN_SNAPSHOT_BOUNDARY";
 
                 auto http = Board::GetInstance().GetNetwork()->CreateHttp(3);
@@ -428,7 +428,7 @@ void McpServer::AddUserOnlyTools() {
                     return std::nullopt;
                 };
                 {
-                    // 文件字段头部
+                    // Declare the file header value.
                     std::string file_header;
                     file_header += "--" + boundary + "\r\n";
                     file_header +=
@@ -443,7 +443,7 @@ void McpServer::AddUserOnlyTools() {
                     }
                 }
 
-                // JPEG数据
+                // JPEGdata
                 if (auto error = write_or_fail((const char*)jpeg_data.data(), jpeg_data.size());
                     error) {
                     http->Close();
@@ -451,7 +451,7 @@ void McpServer::AddUserOnlyTools() {
                 }
 
                 {
-                    // multipart尾部
+                    // Declare the multipart footer value.
                     std::string multipart_footer;
                     multipart_footer += "\r\n--" + boundary + "--\r\n";
                     if (auto error =

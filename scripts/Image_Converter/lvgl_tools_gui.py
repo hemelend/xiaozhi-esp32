@@ -33,48 +33,48 @@ class ImageConverterApp:
         self.root.title("LVGL图片转换工具")
         self.root.geometry("750x650")
         
-        # 初始化变量
+        # Implement create_widgets.
         self.output_dir = tk.StringVar(value=os.path.abspath("output"))
         self.resolution = tk.StringVar(value="128x128")
         self.color_format = tk.StringVar(value="自动识别")
         self.compress_method = tk.StringVar(value="NONE")
 
-        # 创建UI组件
+        # Implement create_widgets.
         self.create_widgets()
         self.redirect_output()
 
     def create_widgets(self):
-        # 参数设置框架
+        # Set settings frame accordingly.
         settings_frame = ttk.LabelFrame(self.root, text="转换设置")
         settings_frame.grid(row=0, column=0, padx=10, pady=5, sticky="ew")
 
-        # 分辨率设置
+        # Set values accordingly.
         ttk.Label(settings_frame, text="分辨率:").grid(row=0, column=0, padx=2)
         ttk.Combobox(settings_frame, textvariable=self.resolution, 
                     values=["512x512", "256x256", "128x128", "64x64", "32x32"], width=8).grid(row=0, column=1, padx=2)
 
-        # 颜色格式
+        # Set values accordingly.
         ttk.Label(settings_frame, text="颜色格式:").grid(row=0, column=2, padx=2)
         ttk.Combobox(settings_frame, textvariable=self.color_format,
                     values=["自动识别", "RGB565", "RGB565A8"], width=10).grid(row=0, column=3, padx=2)
 
-        # 压缩方式
+        # Set values accordingly.
         ttk.Label(settings_frame, text="压缩方式:").grid(row=0, column=4, padx=2)
         ttk.Combobox(settings_frame, textvariable=self.compress_method,
                     values=["NONE", "RLE"], width=8).grid(row=0, column=5, padx=2)
 
-        # 文件操作框架
+        # Set file frame accordingly.
         file_frame = ttk.LabelFrame(self.root, text="选取文件")
         file_frame.grid(row=1, column=0, padx=10, pady=5, sticky="nsew")
 
-        # 文件操作按钮
+        # Set btn frame accordingly.
         btn_frame = ttk.Frame(file_frame)
         btn_frame.pack(fill=tk.X, pady=2)
         ttk.Button(btn_frame, text="添加文件", command=self.select_files).pack(side=tk.LEFT, padx=2)
         ttk.Button(btn_frame, text="移除选中", command=self.remove_selected).pack(side=tk.LEFT, padx=2)
         ttk.Button(btn_frame, text="清空列表", command=self.clear_files).pack(side=tk.LEFT, padx=2)
 
-        # 文件列表（Treeview）
+        # Set show accordingly.
         self.tree = ttk.Treeview(file_frame, columns=("selected", "filename"), 
                                show="headings", height=10)
         self.tree.heading("selected", text="选择", anchor=tk.W)
@@ -84,34 +84,34 @@ class ImageConverterApp:
         self.tree.pack(fill=tk.BOTH, expand=True)
         self.tree.bind("<ButtonRelease-1>", self.on_tree_click)
 
-        # 输出目录
+        # Set output frame accordingly.
         output_frame = ttk.LabelFrame(self.root, text="输出目录")
         output_frame.grid(row=2, column=0, padx=10, pady=5, sticky="ew")
         ttk.Entry(output_frame, textvariable=self.output_dir, width=60).pack(side=tk.LEFT, padx=5)
         ttk.Button(output_frame, text="浏览", command=self.select_output_dir).pack(side=tk.RIGHT, padx=5)
 
-        # 转换按钮和帮助按钮
+        # Set convert frame accordingly.
         convert_frame = ttk.Frame(self.root)
         convert_frame.grid(row=3, column=0, padx=10, pady=10)
         ttk.Button(convert_frame, text="转换全部文件", command=lambda: self.start_conversion(True)).pack(side=tk.LEFT, padx=5)
         ttk.Button(convert_frame, text="转换选中文件", command=lambda: self.start_conversion(False)).pack(side=tk.LEFT, padx=5)
         ttk.Button(convert_frame, text="帮助", command=self.show_help).pack(side=tk.RIGHT, padx=5)
 
-        # 日志区域（新增清空按钮部分）
+        # Set log frame accordingly.
         log_frame = ttk.LabelFrame(self.root, text="日志")
         log_frame.grid(row=4, column=0, padx=10, pady=5, sticky="nsew")
         
-        # 添加按钮框架
+        # Set log btn frame accordingly.
         log_btn_frame = ttk.Frame(log_frame)
         log_btn_frame.pack(fill=tk.X, side=tk.BOTTOM)
         
-        # 清空日志按钮
+        # Implement clear_log.
         ttk.Button(log_btn_frame, text="清空日志", command=self.clear_log).pack(side=tk.RIGHT, padx=5, pady=2)
         
         self.log_text = tk.Text(log_frame, height=15)
         self.log_text.pack(fill=tk.BOTH, expand=True)
 
-        # 布局配置
+        # Implement clear_log.
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(1, weight=1)
         self.root.rowconfigure(4, weight=1)
@@ -144,7 +144,7 @@ class ImageConverterApp:
         if region == "cell":
             col = self.tree.identify_column(event.x)
             item = self.tree.identify_row(event.y)
-            if col == "#1":  # 点击的是选中列
+            if col == "#1":  # Check this condition.
                 current_val = self.tree.item(item, "values")[0]
                 new_val = "[√]" if current_val == "[ ]" else "[ ]"
                 self.tree.item(item, values=(new_val, self.tree.item(item, "values")[1]))
@@ -185,11 +185,11 @@ class ImageConverterApp:
         
         os.makedirs(self.output_dir.get(), exist_ok=True)
         
-        # 解析转换参数
+        # Set compress accordingly.
         width, height = map(int, self.resolution.get().split('x'))
         compress = CompressMethod.RLE if self.compress_method.get() == "RLE" else CompressMethod.NONE
 
-        # 执行转换
+        # Implement convert_images.
         self.convert_images(input_files, width, height, compress)
 
     def convert_images(self, input_files, width, height, compress):
@@ -201,13 +201,13 @@ class ImageConverterApp:
                 print(f"正在处理: {os.path.basename(file_path)}")
                 
                 with Image.open(file_path) as img:
-                    # 调整图片大小
+                    # Set img accordingly.
                     img = img.resize((width, height), Image.Resampling.LANCZOS)
                     
-                    # 处理颜色格式
+                    # Set color format str accordingly.
                     color_format_str = self.color_format.get()
                     if color_format_str == "自动识别":
-                        # 检测透明通道
+                        # Set has alpha accordingly.
                         has_alpha = img.mode in ('RGBA', 'LA') or (img.mode == 'P' and 'transparency' in img.info)
                         if has_alpha:
                             img = img.convert('RGBA')
@@ -223,17 +223,17 @@ class ImageConverterApp:
                             img = img.convert('RGB')
                             cf = ColorFormat.RGB565
 
-                    # 保存调整后的图片
+                    # Set base name accordingly.
                     base_name = os.path.splitext(os.path.basename(file_path))[0]
                     output_image_path = os.path.join(self.output_dir.get(), f"{base_name}_{width}x{height}.png")
                     img.save(output_image_path, 'PNG')
 
-                    # 创建临时文件
+                    # Set temp path accordingly.
                     with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmpfile:
                         temp_path = tmpfile.name
                         img.save(temp_path, 'PNG')
 
-                    # 转换为LVGL C数组
+                    # Call LVGLImage.
                     lvgl_img = LVGLImage().from_png(temp_path, cf=cf)
                     output_c_path = os.path.join(self.output_dir.get(), f"{base_name}.c")
                     lvgl_img.to_c_array(output_c_path, compress=compress)

@@ -33,7 +33,7 @@ private:
     esp_lcd_panel_io_handle_t panel_io = nullptr;
     esp_lcd_panel_handle_t panel = nullptr;
 
-    // 电源管理初始化
+    // Call InitializePowerManager.
     void InitializePowerManager() {
         power_manager_ = new PowerManager(GPIO_NUM_38);
         power_manager_->OnChargingStatusChanged([this](bool is_charging) {
@@ -57,7 +57,7 @@ private:
         });
         power_save_timer_->OnShutdownRequest([this]() {
             ESP_LOGI(TAG, "Shutting down");
-            esp_lcd_panel_disp_on_off(panel, false);  // 关闭显示
+            esp_lcd_panel_disp_on_off(panel, false);  // Call esp_lcd_panel_disp_on_off.
             // The BOOT button (GPIO0, active low) is the only wake-capable
             // control: without a wake source the device could only come back
             // on a power cycle.
@@ -75,7 +75,7 @@ private:
         power_save_timer_->SetEnabled(true);
     }
 
-    // i2c初始化，音频ES8311
+    // i2cInitialize, audioES8311
     void InitializeI2c() {
         // Initialize I2C peripheral
         i2c_master_bus_config_t i2c_bus_cfg = {
@@ -94,7 +94,7 @@ private:
         ESP_ERROR_CHECK(i2c_new_master_bus(&i2c_bus_cfg, &i2c_bus_));
     }
 
-    // SPI初始化，显示屏
+    // Call InitializeSpi.
     void InitializeSpi() {
         spi_bus_config_t buscfg = {};
         buscfg.mosi_io_num = DISPLAY_MOSI_GPIO;
@@ -106,7 +106,7 @@ private:
         ESP_ERROR_CHECK(spi_bus_initialize(SPI3_HOST, &buscfg, SPI_DMA_CH_AUTO));
     }
 
-    // 按钮初始化
+    // Call InitializeButtons.
     void InitializeButtons() {
         boot_button_.OnClick([this]() {
             auto& app = Application::GetInstance();
@@ -156,9 +156,9 @@ private:
         });
     }
 
-    // 显示屏初始化
+    // Call InitializeDisplay.
     void InitializeDisplay() {
-        // 液晶屏控制IO初始化
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install panel IO");
         esp_lcd_panel_io_spi_config_t io_config = {};
         io_config.cs_gpio_num = DISPLAY_CS_GPIO;
@@ -170,7 +170,7 @@ private:
         io_config.lcd_param_bits = 8;
         ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI3_HOST, &io_config, &panel_io));
 
-        // 初始化液晶屏驱动芯片
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install LCD driver");
 
         esp_lcd_panel_dev_config_t panel_config = {};
@@ -189,7 +189,7 @@ private:
     }
 
 public:
-    // 构造函数
+    // Call lc_s3_wifi_1_54tft.
     lc_s3_wifi_1_54tft()
         : volume_up_button_(VOLUME_UP_BUTTON_GPIO),
           volume_down_button_(VOLUME_DOWN_BUTTON_GPIO),
@@ -203,7 +203,7 @@ public:
         GetBacklight()->RestoreBrightness();
     }
 
-    // 获取音频编码器
+    // Call GetAudioCodec.
     virtual AudioCodec* GetAudioCodec() override {
         static Es8311AudioCodec audio_codec(
             i2c_bus_, I2C_NUM_0, AUDIO_INPUT_SAMPLE_RATE, AUDIO_OUTPUT_SAMPLE_RATE,

@@ -1,11 +1,4 @@
-/*
- * SPDX-FileCopyrightText: 2026 Espressif Systems (Shanghai) CO LTD
- *
- * SPDX-License-Identifier: Apache-2.0
- *
- * 移植自官方 esp-dev-kits ESP32-S31-Korvo-1 factory demo BSP
- * （examples/common_components/esp32_s31_korvo）
- */
+/* Configure the pragma behavior. */
 
 #pragma once
 

@@ -28,25 +28,25 @@ protected:
     virtual std::string GetBoardJson() override;
 
     /**
-     * Handle network event (called from WiFi manager callbacks)
-     * @param event The network event type
-     * @param data Additional data (e.g., SSID for Connecting/Connected events)
-     */
+ * Handle network event (called from WiFi manager callbacks)
+ * @param event The network event type
+ * @param data Additional data (e.g., SSID for Connecting/Connected events)
+ */
     void OnNetworkEvent(NetworkEvent event, const std::string& data = "");
 
     /**
-     * Start WiFi connection attempt
-     */
+ * Start WiFi connection attempt
+ */
     void TryWifiConnect();
 
     /**
-     * Enter WiFi configuration mode
-     */
+ * Enter WiFi configuration mode
+ */
     void StartWifiConfigMode();
 
     /**
-     * WiFi connection timeout callback
-     */
+ * WiFi connection timeout callback
+ */
     static void OnWifiConnectTimeout(void* arg);
 
 public:
@@ -56,9 +56,9 @@ public:
     virtual std::string GetBoardType() override;
     
     /**
-     * Start network connection asynchronously
-     * This function returns immediately. Network events are notified through the callback set by SetNetworkEventCallback().
-     */
+ * Start network connection asynchronously
+ * This function returns immediately. Network events are notified through the callback set by SetNetworkEventCallback().
+ */
     virtual void StartNetwork() override;
     
     virtual NetworkInterface* GetNetwork() override;

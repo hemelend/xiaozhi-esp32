@@ -74,7 +74,7 @@ private:
     }
 
     void InitializePowerManager() {
-        power_manager_ = new PowerManager(POWER_USB_IN);//USB是否插入
+        power_manager_ = new PowerManager(POWER_USB_IN);// Set power manager  to new PowerManager(POWER_USB_IN).
         power_manager_->OnChargingStatusChanged([this](bool is_charging) {
             if (is_charging) {
                 power_save_timer_->SetEnabled(false);
@@ -164,8 +164,8 @@ private:
 
         display_ = new CustomLcdDisplay(panel_io_, panel_, DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, 
             DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
-        // display_ = new SpiLcdDisplay(panel_io_, panel_, DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, 
-        //     DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
+        // display_ = new SpiLcdDisplay(panel_io_, panel_, DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y,
+        // DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
     }
 
     void InitializeSDcardSpi() {
@@ -210,7 +210,7 @@ private:
             ESP_LOGI(TAG, "SD卡挂载成功");
             is_sdcard_found = true;
         }
-        // sdmmc_card_print_info(stdout, card); // 打印SD卡信息
+        // Call InitializePhysicalButtons.
     }
 
     void InitializePhysicalButtons() {

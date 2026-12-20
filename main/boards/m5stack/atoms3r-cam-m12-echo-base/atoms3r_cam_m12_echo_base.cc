@@ -170,7 +170,7 @@ private:
     }
 public:
     AtomS3rCamM12EchoBaseBoard() {
-        EnableCameraPower(); // IO18 还会控制指示灯
+        EnableCameraPower(); // Call EnableCameraPower.
         InitializeCamera();
         InitializeI2c();
         I2cDetect();

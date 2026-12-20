@@ -39,9 +39,9 @@ enum {
 // ============================================================================
 // Idle power policy: three stages, each counted from the last key press.
 //
-//     60 s    the backlight drops to kDimBrightness; nothing else changes
-//    360 s    screen and codec off, CPU down-clocked - the "soft sleep" stage
-//   2160 s    deep sleep, entered from the soft-sleep stage as a fallback
+// 60 s the backlight drops to kDimBrightness; nothing else changes
+// 360 s screen and codec off, CPU down-clocked - the "soft sleep" stage
+// 2160 s deep sleep, entered from the soft-sleep stage as a fallback
 //
 // The dim stage is the only one PowerSaveTimer still drives. The two stages
 // behind it run on a board-owned 1 Hz esp_timer: their countdown has to keep
@@ -390,7 +390,7 @@ private:
         adc_cfg.unit_id = ADC_UNIT_1;
         adc_cfg.adc_channel = ADC_CHANNEL_0;  // GPIO0
 
-        adc_cfg.button_index = kAdcButtonUp;      // UP:   ~0 mV
+        adc_cfg.button_index = kAdcButtonUp;      // UP: ~0 mV
         adc_cfg.min = BSP_ADC_BUTTON_UP_MIN;
         adc_cfg.max = BSP_ADC_BUTTON_UP_MAX;
         adc_button_[kAdcButtonUp] = new PassportAdcButton(adc_cfg);
@@ -400,7 +400,7 @@ private:
         adc_cfg.max = BSP_ADC_BUTTON_DOWN_MAX;
         adc_button_[kAdcButtonDown] = new PassportAdcButton(adc_cfg);
 
-        adc_cfg.button_index = kAdcButtonOk;      // OK:   ~595 mV
+        adc_cfg.button_index = kAdcButtonOk;      // OK: ~595 mV
         adc_cfg.min = BSP_ADC_BUTTON_OK_MIN;
         adc_cfg.max = BSP_ADC_BUTTON_OK_MAX;
         adc_button_[kAdcButtonOk] = new PassportAdcButton(adc_cfg);

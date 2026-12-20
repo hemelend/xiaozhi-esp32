@@ -6,11 +6,11 @@ static const char* TAG = "PressToTalkMcpTool";
 PressToTalkMcpTool::PressToTalkMcpTool() : press_to_talk_enabled_(false) {}
 
 void PressToTalkMcpTool::Initialize() {
-    // 从设置中读取当前状态
+    // Call settings.
     Settings settings("vendor");
     press_to_talk_enabled_ = settings.GetInt("press_to_talk", 0) != 0;
 
-    // 注册MCP工具
+    // Set mcp server to McpServer::GetInstance().
     auto& mcp_server = McpServer::GetInstance();
     mcp_server.AddTool(
         "self.set_press_to_talk",

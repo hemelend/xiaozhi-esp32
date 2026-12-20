@@ -13,12 +13,12 @@ BoxAudioCodecLite::BoxAudioCodecLite(void* i2c_master_handle, int input_sample_r
                                      gpio_num_t pa_pin, bool input_reference,
                                      int microphone_channels) {
     assert(microphone_channels == 1 || microphone_channels == 2);
-    duplex_ = true;                      // 是否双工
-    input_reference_ = input_reference;  // 是否使用参考输入，实现回声消除
+    duplex_ = true;                      // Set duplex  to true.
+    input_reference_ = input_reference;  // Set input reference  to input_reference.
     if (input_reference) {
         ref_buffer_.resize(960 * 2);
     }
-    input_channels_ = microphone_channels + input_reference_;  // 麦克风加可选播放参考
+    input_channels_ = microphone_channels + input_reference_;  // Set input channels  to microphone_channels + input_reference_.
     input_sample_rate_ = input_sample_rate;
     output_sample_rate_ = output_sample_rate;
 
@@ -180,7 +180,7 @@ void BoxAudioCodecLite::EnableInput(bool enable) {
             fs.channel_mask |= ESP_CODEC_DEV_MAKE_CHANNEL_MASK(i);
         }
         ESP_ERROR_CHECK(esp_codec_dev_open(input_dev_, &fs));
-        // 麦克风增益解决收音太小的问题
+        // Call ESP_ERROR_CHECK.
         ESP_ERROR_CHECK(esp_codec_dev_set_in_gain(input_dev_, 37.5));
     } else {
         ESP_ERROR_CHECK(esp_codec_dev_close(input_dev_));
@@ -244,10 +244,10 @@ int BoxAudioCodecLite::Write(const int16_t* data, int samples) {
     if (output_enabled_) {
         ESP_ERROR_CHECK_WITHOUT_ABORT(
             esp_codec_dev_write(output_dev_, (void*)data, samples * sizeof(int16_t)));
-        if (input_reference_) {  // 板子不支持硬件回采，采用缓存播放缓冲来实现回声消除
+        if (input_reference_) {  // Check this condition.
             if (write_pos_ - read_pos_ + samples > ref_buffer_.size()) {
                 assert(ref_buffer_.size() >= samples);
-                // 写溢出，只保留最近的数据
+                // Set read pos  to write_pos_ + samples - ref_buffer_.size().
                 read_pos_ = write_pos_ + samples - ref_buffer_.size();
             }
             if (read_pos_) {

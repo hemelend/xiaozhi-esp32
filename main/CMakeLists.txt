@@ -1199,7 +1199,7 @@ if(CONFIG_BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD)
         sdmmc
     )
 endif()
-# 九川 ESP32-S3 板载 TF 卡走 SDMMC 1-bit 模式
+# Jiuchuan ESP32-S3 board onboard TF card: SDMMC 1-bit mode
 if(CONFIG_BOARD_TYPE_JIUCHUAN)
     list(APPEND MAIN_PRIV_REQUIRES_EXTRA
         esp_driver_sdmmc

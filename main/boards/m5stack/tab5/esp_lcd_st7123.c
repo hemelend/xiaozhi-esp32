@@ -139,7 +139,7 @@ esp_err_t esp_lcd_new_panel_st7123(const esp_lcd_panel_io_handle_t io, const esp
  
 static const st7123_lcd_init_cmd_t vendor_specific_init_default[] = {
     // {cmd, { data }, data_size, delay_ms}
-    // TODO: 
+    // TODO:
     {0x60, (uint8_t []){0x71,0x23,0xa2}, 3, 0},
     {0x60, (uint8_t []){0x71,0x23,0xa3}, 3, 0},
     {0x60, (uint8_t []){0x71,0x23,0xa4}, 3, 0},
@@ -195,15 +195,15 @@ static esp_err_t panel_st7123_init(esp_lcd_panel_t *panel)
     // switch (st7123->lane_num) {
     // case 0:
     // case 2:
-    //     lane_command = ST7123_DSI_2_LANE;
-    //     break;
+    // lane_command = ST7123_DSI_2_LANE;
+    // break;
     // case 3:
     // case 4:
-    //     lane_command = ST7123_DSI_3_4_LANE;
-    //     break;
+    // lane_command = ST7123_DSI_3_4_LANE;
+    // break;
     // default:
-    //     ESP_LOGE(TAG, "Invalid lane number %d", st7123->lane_num);
-    //     return ESP_ERR_INVALID_ARG;
+    // ESP_LOGE(TAG, "Invalid lane number %d", st7123->lane_num);
+    // return ESP_ERR_INVALID_ARG;
     // }
 
     uint8_t ID[3];
@@ -212,23 +212,23 @@ static esp_err_t panel_st7123_init(esp_lcd_panel_t *panel)
 
     // // For modifying MIPI-DSI lane settings
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, ST7123_PAD_CONTROL, (uint8_t[]) {
-    //     lane_command,
+    // lane_command,
     // }, 1), TAG, "send command failed");
 
     // // back to CMD_Page 0
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, ST7123_CMD_CNDBKxSEL, (uint8_t[]) {
-    //     ST7123_CMD_BKxSEL_BYTE0, ST7123_CMD_BKxSEL_BYTE1, ST7123_CMD_BKxSEL_BYTE2_PAGE0
+    // ST7123_CMD_BKxSEL_BYTE0, ST7123_CMD_BKxSEL_BYTE1, ST7123_CMD_BKxSEL_BYTE2_PAGE0
     // }, 3), TAG, "send command failed");
     // // exit sleep mode
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_SLPOUT, NULL, 0), TAG,
-    //                     "io tx param failed");
+    // "io tx param failed");
     // vTaskDelay(pdMS_TO_TICKS(120));
 
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_MADCTL, (uint8_t[]) {
-    //     st7123->madctl_val,
+    // st7123->madctl_val,
     // }, 1), TAG, "send command failed");
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_COLMOD, (uint8_t[]) {
-    //     st7123->colmod_val,
+    // st7123->colmod_val,
     // }, 1), TAG, "send command failed");
 
     // vendor specific initialization, it can be different between manufacturers
@@ -244,25 +244,25 @@ static esp_err_t panel_st7123_init(esp_lcd_panel_t *panel)
     for (int i = 0; i < init_cmds_size; i++) {
         // Check if the command has been used or conflicts with the internal
         // if (is_command0_enable && init_cmds[i].data_bytes > 0) {
-        //     switch (init_cmds[i].cmd) {
-        //     case LCD_CMD_MADCTL:
-        //         is_cmd_overwritten = true;
-        //         st7123->madctl_val = ((uint8_t *)init_cmds[i].data)[0];
-        //         break;
-        //     case LCD_CMD_COLMOD:
-        //         is_cmd_overwritten = true;
-        //         st7123->colmod_val = ((uint8_t *)init_cmds[i].data)[0];
-        //         break;
-        //     default:
-        //         is_cmd_overwritten = false;
-        //         break;
-        //     }
+        // switch (init_cmds[i].cmd) {
+        // case LCD_CMD_MADCTL:
+        // is_cmd_overwritten = true;
+        // st7123->madctl_val = ((uint8_t *)init_cmds[i].data)[0];
+        // break;
+        // case LCD_CMD_COLMOD:
+        // is_cmd_overwritten = true;
+        // st7123->colmod_val = ((uint8_t *)init_cmds[i].data)[0];
+        // break;
+        // default:
+        // is_cmd_overwritten = false;
+        // break;
+        // }
 
-        //     if (is_cmd_overwritten) {
-        //         is_cmd_overwritten = false;
-        //         ESP_LOGW(TAG, "The %02Xh command has been used and will be overwritten by external initialization sequence",
-        //                  init_cmds[i].cmd);
-        //     }
+        // if (is_cmd_overwritten) {
+        // is_cmd_overwritten = false;
+        // ESP_LOGW(TAG, "The %02Xh command has been used and will be overwritten by external initialization sequence",
+        // init_cmds[i].cmd);
+        // }
         // }
 
         // Send command
@@ -270,9 +270,9 @@ static esp_err_t panel_st7123_init(esp_lcd_panel_t *panel)
         vTaskDelay(pdMS_TO_TICKS(init_cmds[i].delay_ms));
 
         // if ((init_cmds[i].cmd == ST7123_CMD_CNDBKxSEL) && (((uint8_t *)init_cmds[i].data)[2] == ST7123_CMD_BKxSEL_BYTE2_PAGE0)) {
-        //     is_command0_enable = true;
+        // is_command0_enable = true;
         // } else if ((init_cmds[i].cmd == ST7123_CMD_CNDBKxSEL) && (((uint8_t *)init_cmds[i].data)[2] != ST7123_CMD_BKxSEL_BYTE2_PAGE0)) {
-        //     is_command0_enable = false;
+        // is_command0_enable = false;
         // }
     }
     ESP_LOGD(TAG, "send init commands success");
@@ -310,9 +310,9 @@ static esp_err_t panel_st7123_invert_color(esp_lcd_panel_t *panel, bool invert_c
     // ESP_RETURN_ON_FALSE(io, ESP_ERR_INVALID_STATE, TAG, "invalid panel IO");
 
     // if (invert_color_data) {
-    //     command = LCD_CMD_INVON;
+    // command = LCD_CMD_INVON;
     // } else {
-    //     command = LCD_CMD_INVOFF;
+    // command = LCD_CMD_INVOFF;
     // }
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, command, NULL, 0), TAG, "send command failed");
 
@@ -329,18 +329,18 @@ static esp_err_t panel_st7123_mirror(esp_lcd_panel_t *panel, bool mirror_x, bool
 
     // // Control mirror through LCD command
     // if (mirror_x) {
-    //     madctl_val |= ST7123_CMD_GS_BIT;
+    // madctl_val |= ST7123_CMD_GS_BIT;
     // } else {
-    //     madctl_val &= ~ST7123_CMD_GS_BIT;
+    // madctl_val &= ~ST7123_CMD_GS_BIT;
     // }
     // if (mirror_y) {
-    //     madctl_val |= ST7123_CMD_SS_BIT;
+    // madctl_val |= ST7123_CMD_SS_BIT;
     // } else {
-    //     madctl_val &= ~ST7123_CMD_SS_BIT;
+    // madctl_val &= ~ST7123_CMD_SS_BIT;
     // }
 
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_MADCTL, (uint8_t []) {
-    //     madctl_val
+    // madctl_val
     // }, 1), TAG, "send command failed");
     // st7123->madctl_val = madctl_val;
 
@@ -354,9 +354,9 @@ static esp_err_t panel_st7123_disp_on_off(esp_lcd_panel_t *panel, bool on_off)
     // int command = 0;
 
     // if (on_off) {
-    //     command = LCD_CMD_DISPON;
+    // command = LCD_CMD_DISPON;
     // } else {
-    //     command = LCD_CMD_DISPOFF;
+    // command = LCD_CMD_DISPOFF;
     // }
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, command, NULL, 0), TAG, "send command failed");
     return ESP_OK;
@@ -369,9 +369,9 @@ static esp_err_t panel_st7123_sleep(esp_lcd_panel_t *panel, bool sleep)
     // int command = 0;
 
     // if (sleep) {
-    //     command = LCD_CMD_SLPIN;
+    // command = LCD_CMD_SLPIN;
     // } else {
-    //     command = LCD_CMD_SLPOUT;
+    // command = LCD_CMD_SLPOUT;
     // }
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, command, NULL, 0), TAG, "send command failed");
     // vTaskDelay(pdMS_TO_TICKS(100));

@@ -25,7 +25,7 @@
 #if ENABLE_OTTO_ICON_FONT
 
 /*-----------------
- *    BITMAPS
+ * BITMAPS
  *----------------*/
 
 /*Store the image of the glyphs*/
@@ -42,7 +42,7 @@ static LV_ATTRIBUTE_LARGE_CONST const uint8_t glyph_bitmap[] = {
     0x7, 0x0, 0xfe, 0x7, 0xf0, 0x3f, 0x81, 0xfc, 0xf, 0xe0, 0x7f, 0x13, 0xf9, 0x9f, 0xcc, 0xfe, 0x67, 0xf3, 0xbf, 0xb4, 0x73, 0x18, 0x30, 0x7f, 0x0, 0x60, 0x2, 0x1, 0xff, 0x0};
 
 /*---------------------
- *  GLYPH DESCRIPTION
+ * GLYPH DESCRIPTION
  *--------------------*/
 
 static const lv_font_fmt_txt_glyph_dsc_t glyph_dsc[] = {{.bitmap_index = 0, .adv_w = 0, .box_w = 0, .box_h = 0, .ofs_x = 0, .ofs_y = 0} /* id = 0 reserved */,
@@ -51,7 +51,7 @@ static const lv_font_fmt_txt_glyph_dsc_t glyph_dsc[] = {{.bitmap_index = 0, .adv
                                                         {.bitmap_index = 79, .adv_w = 206, .box_w = 13, .box_h = 18, .ofs_x = 0, .ofs_y = -1}};
 
 /*---------------------
- *  CHARACTER MAPPING
+ * CHARACTER MAPPING
  *--------------------*/
 
 static const uint16_t unicode_list_0[] = {0x0, 0x99, 0x108};
@@ -61,7 +61,7 @@ static const lv_font_fmt_txt_cmap_t cmaps[] = {
     {.range_start = 61480, .range_length = 265, .glyph_id_start = 1, .unicode_list = unicode_list_0, .glyph_id_ofs_list = NULL, .list_length = 3, .type = LV_FONT_FMT_TXT_CMAP_SPARSE_TINY}};
 
 /*--------------------
- *  ALL CUSTOM DATA
+ * ALL CUSTOM DATA
  *--------------------*/
 
 #if LVGL_VERSION_MAJOR == 8
@@ -90,7 +90,7 @@ static lv_font_fmt_txt_dsc_t otto_icon_font_dsc = {
 };
 
 /*-----------------
- *  PUBLIC FONT
+ * PUBLIC FONT
  *----------------*/
 
 /*Initialize a public general font descriptor*/

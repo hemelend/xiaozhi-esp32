@@ -38,11 +38,11 @@ typedef struct {
  * esp_lcd_touch_del(tp);
  * \endcode
  *
- * @param[in]  config    touch configuration
+ * @param[in] config touch configuration
  * @param[out] ret_touch esp_lcd_touch touchscreen handle
  * @return
- *      - ESP_OK         On success
- *      - Else           esp_lcd_touch failure
+ * - ESP_OK On success
+ * - Else esp_lcd_touch failure
  */
 esp_err_t bsp_touch_new(const bsp_touch_config_t *config, esp_lcd_touch_handle_t *ret_touch);
 

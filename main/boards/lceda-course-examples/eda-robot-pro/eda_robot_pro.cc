@@ -90,7 +90,7 @@ private:
     }
 
 
-    // EDA机器狗控制器初始化
+    // Call InitializeEDARobotDogController.
     void InitializeEDARobotDogController() {
         ESP_LOGI(TAG, "初始化EDA机器狗MCP控制器");
         ::InitializeEDARobotDogController();

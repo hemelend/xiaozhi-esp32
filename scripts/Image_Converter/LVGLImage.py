@@ -251,7 +251,7 @@ def unpack_colors(data: bytes, cf: ColorFormat, w) -> List:
                 if len(ret) % w == 0:
                     break
     elif bpp == 16:
-        #  This is RGB565
+        # This is RGB565
         pixels = [(data[2 * i + 1] << 8) | data[2 * i]
                   for i in range(len(data) // 2)]
 
@@ -511,7 +511,7 @@ class LVGLImage:
         Stride can be set directly, or by stride alignment in bytes
         """
         if self.stride == 0:
-            #  stride can only be 0, when LVGLImage is created with empty data
+            # stride can only be 0, when LVGLImage is created with empty data
             logging.warning("Cannot adjust stride for empty image")
             return
 
@@ -881,7 +881,7 @@ class LVGLImage:
         w, h, rows, metadata = reader.read()
 
         # to preserve original palette data only convert the image if needed. For this
-        # check if image has a palette and the requested palette size equals the existing one 
+        # check if image has a palette and the requested palette size equals the existing one
         if not 'palette' in metadata or not auto_cf and len(metadata['palette']) !=  2 ** cf.bpp:
             # reread and convert file
             reader = png.Reader(

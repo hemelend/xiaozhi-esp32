@@ -37,17 +37,17 @@ typedef struct {
 /**
  * @brief LCD panel vendor configuration.
  *
- * @note  This structure needs to be passed to the `vendor_config` field in
+ * @note This structure needs to be passed to the `vendor_config` field in
  * `esp_lcd_panel_dev_config_t`.
  *
  */
 typedef struct {
     const st7121_lcd_init_cmd_t*
         init_cmds; /*!< Pointer to initialization commands array. Set to NULL if using default
-                    * commands. The array should be declared as `static const` and positioned
-                    * outside the function. Please refer to `vendor_specific_init_default` in source
-                    * file.
-                    */
+ * commands. The array should be declared as `static const` and positioned
+ * outside the function. Please refer to `vendor_specific_init_default` in source
+ * file.
+ */
     uint16_t init_cmds_size; /*<! Number of commands in above array */
     struct {
         esp_lcd_dsi_bus_handle_t dsi_bus;             /*!< MIPI-DSI bus configuration */
@@ -58,16 +58,16 @@ typedef struct {
 /**
  * @brief Create LCD panel for model st7121
  *
- * @note  Vendor specific initialization can be different between manufacturers, should consult the
+ * @note Vendor specific initialization can be different between manufacturers, should consult the
  * LCD supplier for initialization sequence code.
  *
- * @param[in]  io LCD panel IO handle
- * @param[in]  panel_dev_config General panel device configuration
+ * @param[in] io LCD panel IO handle
+ * @param[in] panel_dev_config General panel device configuration
  * @param[out] ret_panel Returned LCD panel handle
  * @return
- *      - ESP_ERR_INVALID_ARG   if parameter is invalid
- *      - ESP_OK                on success
- *      - Otherwise             on fail
+ * - ESP_ERR_INVALID_ARG if parameter is invalid
+ * - ESP_OK on success
+ * - Otherwise on fail
  */
 esp_err_t esp_lcd_new_panel_st7121(const esp_lcd_panel_io_handle_t io,
                                    const esp_lcd_panel_dev_config_t* panel_dev_config,
@@ -102,7 +102,7 @@ esp_err_t esp_lcd_new_panel_st7121(const esp_lcd_panel_io_handle_t io,
 /**
  * @brief MIPI DPI configuration structure
  *
- * @note  refresh_rate = (dpi_clock_freq_mhz * 1000000) / (h_res + hsync_pulse_width +
+ * @note refresh_rate = (dpi_clock_freq_mhz * 1000000) / (h_res + hsync_pulse_width +
  * hsync_back_porch + hsync_front_porch) / (v_res + vsync_pulse_width + vsync_back_porch +
  * vsync_front_porch)
  *
@@ -134,7 +134,7 @@ esp_err_t esp_lcd_new_panel_st7121(const esp_lcd_panel_io_handle_t io,
 /**
  * @brief MIPI DPI configuration structure
  *
- * @note  refresh_rate = (dpi_clock_freq_mhz * 1000000) / (h_res + hsync_pulse_width +
+ * @note refresh_rate = (dpi_clock_freq_mhz * 1000000) / (h_res + hsync_pulse_width +
  * hsync_back_porch + hsync_front_porch) / (v_res + vsync_pulse_width + vsync_back_porch +
  * vsync_front_porch)
  *

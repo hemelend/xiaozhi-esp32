@@ -58,13 +58,13 @@ public:
             return;
         }
         lv_point_t point;
-        lv_indev_get_point(lv_indev_active(), &point);      // 获取手势大概位置
+        lv_indev_get_point(lv_indev_active(), &point);      // Call lv_indev_get_point.
         ESP_LOGI(TAG, "Gesture: %d at x=%d, y=%d", dir, point.x, point.y);
 
         DisplayLockGuard lock(self);
         auto& app = Application::GetInstance();
         auto dev_state = app.GetDeviceState();
-        if (lv_obj_is_valid(self->setting_box_)) {      // 优先处理设置栏
+        if (lv_obj_is_valid(self->setting_box_)) {      // Check this condition.
             if (dir != LV_DIR_BOTTOM) {
                 lv_obj_delete(self->setting_box_);
                 self->setting_box_ = NULL;
@@ -80,12 +80,12 @@ public:
 
         switch (dir) {
             case LV_DIR_LEFT:
-                ESP_LOGI(TAG, "Swipe Left detected");   // 执行向左滑动的逻辑，如切换页面
+                ESP_LOGI(TAG, "Swipe Left detected");   // Call ESP_LOGI.
                 if (dev_state == kDeviceStateIdle) {
                 }
                 break;
             case LV_DIR_RIGHT:
-                ESP_LOGI(TAG, "Swipe Right detected");  // 执行向右滑动的逻辑  , 退出
+                ESP_LOGI(TAG, "Swipe Right detected");  // Call ESP_LOGI.
 
                 break;
             case LV_DIR_TOP:
@@ -112,7 +112,7 @@ public:
         }
     }
 
-    void set_volume_slider(int volume_value) {                      // 同步音量图标
+    void set_volume_slider(int volume_value) {                      // Call set_volume_slider.
         DisplayLockGuard lock(this);
         ESP_LOGI(TAG, "set_volume_slider %d", volume_value);
         if (lv_obj_is_valid(volume_slider_)) {
@@ -145,16 +145,16 @@ public:
         auto icon_font = lvgl_theme->icon_font()->font();
         auto screen = lv_screen_active();
 
-        lv_obj_set_scrollbar_mode(screen, LV_SCROLLBAR_MODE_OFF);                               // 将滚动条模式设置为 OFF，这样无论是否滚动，滚动条都不会显示
+        lv_obj_set_scrollbar_mode(screen, LV_SCROLLBAR_MODE_OFF);                               // Call lv_obj_set_scrollbar_mode.
         lv_obj_set_scroll_dir(screen, LV_DIR_NONE);                                             // lv_obj_set_scroll_dir(screen, LV_DIR_HOR);
         lv_obj_add_event_cb(lv_scr_act(), gesture_event_cb, LV_EVENT_GESTURE, this);
     }
 
     static void aec_switch_event_cb(lv_event_t * e) {
-        CustomLcdDisplay* instance = static_cast<CustomLcdDisplay*>(lv_event_get_user_data(e)); // 1. 获取用户数据（即 this 指针）
+        CustomLcdDisplay* instance = static_cast<CustomLcdDisplay*>(lv_event_get_user_data(e)); // Set instance to static_cast<CustomLcdDisplay*>(lv_event_get_user_data(e)).
         if (!instance) return;
-        lv_obj_t * sw = static_cast<lv_obj_t*>(lv_event_get_target(e));                         // 2. 获取触发事件的对象（开关本身）
-        bool is_on = lv_obj_has_state(sw, LV_STATE_CHECKED);                                    // 3. 获取当前开关状态 // lv_obj_has_state 返回 true 表示处于 LV_STATE_CHECKED (打开)
+        lv_obj_t * sw = static_cast<lv_obj_t*>(lv_event_get_target(e));                         // Set sw to static_cast<lv_obj_t*>(lv_event_get_target(e)).
+        bool is_on = lv_obj_has_state(sw, LV_STATE_CHECKED);                                    // Set is on to lv_obj_has_state(sw, LV_STATE_CHECKED).
         auto& app = Application::GetInstance();
         auto dev_state = app.GetDeviceState();
         if (dev_state == kDeviceStateIdle) {
@@ -164,7 +164,7 @@ public:
         }
     }
 
-    void create_setting_box(void) {      // 下滑，打开设置页面
+    void create_setting_box(void) {      // Call create_setting_box.
         ESP_LOGW(TAG, "create_setting_box in");
         DisplayLockGuard lock(this);
         if (lv_obj_is_valid(setting_box_)) {
@@ -185,18 +185,18 @@ public:
         lv_obj_set_style_bg_opa(setting_box_, LV_OPA_90, 0);
         lv_obj_set_size(setting_box_, lv_pct(100), lv_pct(100));
         lv_obj_add_flag(setting_box_, LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_set_scroll_dir(setting_box_, LV_DIR_VER);        // 竖向滚动
-        lv_obj_set_style_pad_bottom(setting_box_, 40, 0);       // 底部预留40空间
+        lv_obj_set_scroll_dir(setting_box_, LV_DIR_VER);        // Call lv_obj_set_scroll_dir.
+        lv_obj_set_style_pad_bottom(setting_box_, 40, 0);       // Call lv_obj_set_style_pad_bottom.
         lv_obj_align(setting_box_, LV_ALIGN_CENTER, 0, 0);
 #ifdef USE_LCD_2_8
         static const int32_t grid_col[] = {LV_GRID_FR(1), LV_GRID_FR(14), LV_GRID_FR(14), LV_GRID_FR(1), LV_GRID_TEMPLATE_LAST};
 #else
         static const int32_t grid_col[] = {LV_GRID_FR(2), LV_GRID_FR(4), LV_GRID_FR(4), LV_GRID_FR(2), LV_GRID_TEMPLATE_LAST};
 #endif
-        static const int32_t grid_row[] = {80, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_TEMPLATE_LAST};     // 第一行高度固定80
+        static const int32_t grid_row[] = {80, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_TEMPLATE_LAST};     // Set grid row accordingly.
         lv_obj_set_grid_dsc_array(setting_box_, grid_col, grid_row);
 
-        int grid_row_id = 0;            // --- 开关 1: AEC 语音打断 ---     // 第一行
+        int grid_row_id = 0;            // Set grid row id to 0.
         lv_obj_t *label_set = lv_label_create(setting_box_);
         lv_obj_set_style_pad_all(label_set, 4, LV_PART_MAIN);
         lv_obj_set_style_pad_top(label_set, 6, LV_PART_MAIN);
@@ -208,7 +208,7 @@ public:
         lv_obj_set_grid_cell(label_set, LV_GRID_ALIGN_CENTER, 1, 2, LV_GRID_ALIGN_CENTER, grid_row_id++, 1);
 
         lv_obj_t *aec_box = lv_obj_create(setting_box_);
-        lv_obj_set_size(aec_box, lv_pct(100), 50); // 宽度设为100%，自动占满父级单元格宽度
+        lv_obj_set_size(aec_box, lv_pct(100), 50); // Call lv_obj_set_size.
         lv_obj_set_style_bg_opa(aec_box, LV_OPA_TRANSP, 0);
         lv_obj_set_style_pad_all(aec_box, 0, 0);
         lv_obj_set_style_border_width(aec_box, 0, 0);
@@ -220,7 +220,7 @@ public:
         lv_label_set_text_static(label_aec, "语音打断");
         lv_obj_align(label_aec, LV_ALIGN_LEFT_MID, 0, 0);
 
-        auto aec_switch_ = lv_switch_create(aec_box);   // 开关
+        auto aec_switch_ = lv_switch_create(aec_box);   // Set aec switch to lv_switch_create(aec_box).
         lv_obj_set_size(aec_switch_, 50, 25);
         lv_obj_set_ext_click_area(aec_switch_, 10);
         lv_obj_align(aec_switch_, LV_ALIGN_RIGHT_MID, 0, 0);
@@ -230,10 +230,10 @@ public:
         }
         lv_obj_add_event_cb(aec_switch_, aec_switch_event_cb, LV_EVENT_VALUE_CHANGED, this);
 #endif
-        lv_obj_set_grid_cell(aec_box, LV_GRID_ALIGN_STRETCH,  // 替换原来的LV_GRID_ALIGN_CENTER，自动拉伸填满单元格宽度
+        lv_obj_set_grid_cell(aec_box, LV_GRID_ALIGN_STRETCH,  // Call lv_obj_set_grid_cell.
             1, 2, LV_GRID_ALIGN_CENTER, grid_row_id++, 1);
 
-        // 第二行：音量控制
+        // Set volume box  to lv_obj_create(setting_box_).
         auto volume_box_ = lv_obj_create(setting_box_);
         lv_obj_set_size(volume_box_, lv_pct(100), 50);
         lv_obj_set_style_bg_opa(volume_box_, LV_OPA_TRANSP, 0);
@@ -267,7 +267,7 @@ public:
 
         lv_obj_set_grid_cell(volume_box_, LV_GRID_ALIGN_STRETCH, 1, 2, LV_GRID_ALIGN_CENTER, grid_row_id++, 1);
 
-        // ================= 第三行：亮度控制 =================
+        // Set brightness box  to lv_obj_create(setting_box_).
         auto brightness_box_ = lv_obj_create(setting_box_);
         lv_obj_set_size(brightness_box_, lv_pct(100), 50);
         lv_obj_set_style_bg_opa(brightness_box_, LV_OPA_TRANSP, 0);
@@ -402,7 +402,7 @@ private:
     void HandlePrimaryButtonMultipleClick() {
         ESP_LOGD(TAG, "OnMultipleClick");
         auto& app = Application::GetInstance();
-        if (app.GetDeviceState() == kDeviceStateWifiConfiguring) {      // 测试相机，测试完要重启一次
+        if (app.GetDeviceState() == kDeviceStateWifiConfiguring) {      // Set if (app.GetDeviceState() to = kDeviceStateWifiConfiguring) {.
             if (camera_&& camera_->Capture()) {
                 ESP_LOGI(TAG, "chd camera capture OK");
             }
@@ -444,14 +444,14 @@ private:
         panel_config.bits_per_pixel = 16;
         ESP_ERROR_CHECK(esp_lcd_new_panel_st7789(panel_io, &panel_config, &panel));
 
-        Settings settings("chd_esp_box3", false);   // 横屏模式0 竖屏1
+        Settings settings("chd_esp_box3", false);   // Call settings.
         bool display_mode = static_cast<bool>(settings.GetInt("display_mode", 0));
         int width       = DISPLAY_WIDTH;
         int height      = DISPLAY_HEIGHT;
         bool mirror_x   = DISPLAY_MIRROR_X;
         bool mirror_y   = DISPLAY_MIRROR_Y;
         bool swap_xy    = DISPLAY_SWAP_XY;
-        if (display_mode) {         // 竖屏模式
+        if (display_mode) {         // Check this condition.
             width = DISPLAY_HEIGHT;
             height = DISPLAY_WIDTH;
             mirror_x = mirror_x ? false : true;
@@ -472,7 +472,7 @@ private:
         touch_display_->SetClickHandler([this]() { HandlePrimaryButtonClick(); });
     }
 
-    // 用户触控坐标处理函数，针对GT911触控芯片的坐标偏移问题进行修正
+    // Call user_touch_process_coordinates.
     static void user_touch_process_coordinates(esp_lcd_touch_handle_t tp, uint16_t *x, uint16_t *y,
                                     uint16_t *strength, uint8_t *point_num, uint8_t max_point_num) {
         for (int i = 0; i < *point_num; i++) {
@@ -482,14 +482,14 @@ private:
 
     void InitializeTouch_gt911() {
         esp_lcd_touch_handle_t tp;
-        Settings settings("chd_esp_box3", false); // 横屏模式0 竖屏1
+        Settings settings("chd_esp_box3", false); // Call settings.
         bool display_mode = static_cast<bool>(settings.GetInt("display_mode", 0));
         uint16_t width  = DISPLAY_WIDTH;
         uint16_t height = DISPLAY_HEIGHT;
         bool mirror_x   = DISPLAY_MIRROR_X;
         bool mirror_y   = DISPLAY_MIRROR_Y;
         bool swap_xy    = DISPLAY_SWAP_XY;
-        if (display_mode) {         // 竖屏模式
+        if (display_mode) {         // Check this condition.
             width       = DISPLAY_HEIGHT;
             height      = DISPLAY_WIDTH;
             mirror_x    = mirror_x ? false : true;
@@ -513,8 +513,8 @@ private:
             },
         };
 
-        if (display_mode == 0) { // 根据自己屏幕和显示模式调用不同函数处理坐标，解决GT911触控芯片在某些屏幕上的坐标偏移问题
-            tp_cfg.process_coordinates = user_touch_process_coordinates;    // 横屏模式
+        if (display_mode == 0) { // Set display mode to = 0) {.
+            tp_cfg.process_coordinates = user_touch_process_coordinates;    // Set process coordinates to user_touch_process_coordinates.
         }
 
         esp_lcd_panel_io_handle_t tp_io_handle = NULL;
@@ -552,14 +552,14 @@ private:
 
     void InitializeTouch_ft6336(void) {
         esp_lcd_touch_handle_t tp;
-        Settings settings("chd_esp_box3", false);   // 横屏模式0 竖屏1
+        Settings settings("chd_esp_box3", false);   // Call settings.
         bool display_mode = static_cast<bool>(settings.GetInt("display_mode", 0));
-        uint16_t width  = DISPLAY_HEIGHT;           //这里需要交换XY
+        uint16_t width  = DISPLAY_HEIGHT;           // Set width to DISPLAY_HEIGHT.
         uint16_t height = DISPLAY_WIDTH;
         bool mirror_x   = DISPLAY_MIRROR_X ? false : true;
         bool mirror_y   = DISPLAY_MIRROR_Y;
         bool swap_xy    = DISPLAY_SWAP_XY;
-        if (display_mode) {         // 竖屏模式
+        if (display_mode) {         // Check this condition.
             width       = DISPLAY_WIDTH;
             height      = DISPLAY_HEIGHT;
             mirror_x    = mirror_x ? false : true;
@@ -651,8 +651,8 @@ private:
             .pixel_format   = PIXFORMAT_RGB565,
             .frame_size     = FRAMESIZE_VGA,         // FRAMESIZE_240X240,
 
-            // .pixel_format = PIXFORMAT_JPEG,     // ov3660摄像头
-            // .frame_size   = FRAMESIZE_QXGA,     // 2048x1536 FRAMESIZE_UXGA,     // 1600x1200  FRAMESIZE_UXGA,     // 1600x1200        FRAMESIZE_QVGA,     // 320x240
+            // .pixel_format = PIXFORMAT_JPEG, // ov3660camera
+            // .frame_size = FRAMESIZE_QXGA, // 2048x1536 FRAMESIZE_UXGA, // 1600x1200 FRAMESIZE_UXGA, // 1600x1200 FRAMESIZE_QVGA, // 320x240
             // .jpeg_quality = 8,
             .fb_count     = 1,
             .fb_location  = CAMERA_FB_IN_PSRAM,
@@ -672,12 +672,12 @@ private:
             s->set_saturation(s, -2);  // lower the saturation
         }
 
-        Settings settings("chd_esp_box3", false); // 考虑有的批次摄像头需要翻转
+        Settings settings("chd_esp_box3", false); // Call settings.
         bool camera_flipped = static_cast<bool>(settings.GetInt("camera-flipped", 0));
         camera_->SetHMirror(camera_flipped);
         camera_->SetVFlip(camera_flipped);
 
-        camera_fb_t *fb = esp_camera_fb_get(); // 第一帧的数据不使用
+        camera_fb_t *fb = esp_camera_fb_get(); // Set fb to esp_camera_fb_get().
         if (fb) {
             ESP_LOGI(TAG, "chd camera fb get OK");
             esp_camera_fb_return(fb);
@@ -698,9 +698,9 @@ private:
         });
     }
 
-    // 物联网初始化，添加对 AI 可见设备
+    // Call InitializeTools.
     void InitializeTools() {
-        auto& mcp_server = McpServer::GetInstance();    // 定义设备的属性
+        auto& mcp_server = McpServer::GetInstance();    // Set mcp server to McpServer::GetInstance().
         mcp_server.AddTool("self.camera.set_camera_flipped", "翻转摄像头图像方向", PropertyList(), [this](const PropertyList& properties) -> ReturnValue {
             Settings settings("chd_esp_box3", true);
             bool flipped = !static_cast<bool>(settings.GetInt("camera-flipped", 0));

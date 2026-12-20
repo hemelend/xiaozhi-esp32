@@ -165,9 +165,9 @@ void WebSocketControlServer::HandleMessage(httpd_req_t *req, const char* data, s
         }
     };
 
-    // 支持两种格式：
-    // 1. 完整格式：{"type":"mcp","payload":{...}}
-    // 2. 简化格式：直接是MCP payload对象
+    // Set payload to nullptr.
+    // Set payload to nullptr.
+    // Set payload to nullptr.
     
     cJSON* payload = nullptr;
     cJSON* type = cJSON_GetObjectItem(root, "type");

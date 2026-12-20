@@ -14,10 +14,10 @@
 
 class PowerManager {
 private:
-    // 电池分压为两个 100k 电阻，电池电压 = ADC 引脚电压 x 2
+    // Set VOLTAGE DIVIDER RATIO to 2.0f.
     static constexpr float VOLTAGE_DIVIDER_RATIO = 2.0f;
 
-    // 锂电池 OCV-SOC 曲线（mV -> %），比原来的两点线性映射更接近真实放电曲线
+    // Declare the constexpr value.
     static constexpr struct {
         uint32_t millivolts;
         uint8_t level;
@@ -26,12 +26,12 @@ private:
     };
     static constexpr size_t BATTERY_LEVELS_COUNT = 6;
 
-    // 10 秒慢平均作为充电检测基准，最近 2 个样本作为快平均
+    // Set ADC VALUES COUNT to 10.
     static constexpr size_t ADC_VALUES_COUNT = 10;
     static constexpr size_t FAST_AVG_COUNT = 2;
 
-    // 充电/拔出判定阈值与确认时间。充电器插入/拔出时电池端电压会有明显台阶，
-    // 连续 2 个采样周期（约 2 秒）确认一次，兼顾实时性和抗抖动。
+    // Set CHARGE DELTA MV to 25.
+    // Set CHARGE DELTA MV to 25.
     static constexpr int CHARGE_DELTA_MV = 25;
     static constexpr int DISCHARGE_DELTA_MV = 25;
     static constexpr int CHARGE_CONFIRM_TICKS = 2;
@@ -43,7 +43,7 @@ private:
     adc_unit_t adc_unit_;
     adc_channel_t adc_channel_;
 
-    // 保存电池电压（mV），不是原始 ADC 值
+    // Declare the adc values  value.
     uint32_t adc_values_[ADC_VALUES_COUNT] = {};
     size_t adc_values_index_ = 0;
     size_t adc_values_count_ = 0;
@@ -67,7 +67,7 @@ private:
             adc_cali_raw_to_voltage(adc_cali_handle_, raw_adc, &calibrated_mv) == ESP_OK) {
             return static_cast<uint32_t>(calibrated_mv * VOLTAGE_DIVIDER_RATIO);
         }
-        // 校准不可用时退化为按 3.3V 满量程估算
+        // Return the result.
         return static_cast<uint32_t>((static_cast<float>(raw_adc) * 3300.0f / 4095.0f) *
                                      VOLTAGE_DIVIDER_RATIO);
     }
@@ -160,19 +160,19 @@ private:
             discharge_confirm_ticks_ = 0;
             SetCharging(gpio_get_level(charging_pin_) == 0);
         } else if (UsbHostConnected()) {
-            // USB 枚举成功说明当前接的是主机/电脑，VBUS 一定存在
+            // Set usb was connected  to true.
             usb_was_connected_ = true;
             charge_confirm_ticks_ = 0;
             discharge_confirm_ticks_ = 0;
             SetCharging(true);
         } else if (usb_was_connected_) {
-            // 从 USB 主机拔掉，VBUS 已经消失，立即恢复放电状态
+            // Set usb was connected  to false.
             usb_was_connected_ = false;
             charge_confirm_ticks_ = 0;
             discharge_confirm_ticks_ = 0;
             SetCharging(false);
         } else if (resume_grace_ticks_ > 0) {
-            // 舵机动作刚结束时电压会回弹，先跳过几秒，避免误判成插充电器
+            // Configure the resume grace ticks  behavior.
             resume_grace_ticks_--;
             charge_confirm_ticks_ = 0;
             discharge_confirm_ticks_ = 0;
@@ -285,7 +285,7 @@ public:
 
     uint8_t GetBatteryLevel() { return battery_level_; }
 
-    // 暂停/恢复电量更新（用于动作执行时屏蔽更新）
+    // Call PauseBatteryUpdate.
     static void PauseBatteryUpdate() { battery_update_paused_ = true; }
 
     static void ResumeBatteryUpdate() {

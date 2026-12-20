@@ -10,7 +10,7 @@ import json
 import requests
 from requests.exceptions import RequestException
 
-# 切换到项目根目录
+# Implement get_chip_id_string.
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def get_chip_id_string(chip_id):
@@ -184,27 +184,27 @@ def post_info_to_server(info):
         info: 包含固件信息的字典
     """
     try:
-        # 从环境变量获取服务器URL和token
+        # Set server url accordingly.
         server_url = os.environ.get('VERSIONS_SERVER_URL')
         server_token = os.environ.get('VERSIONS_TOKEN')
         
         if not server_url or not server_token:
             raise Exception("Missing SERVER_URL or TOKEN in environment variables")
 
-        # 准备请求头和数据
+        # Set headers accordingly.
         headers = {
             'Authorization': f'Bearer {server_token}',
             'Content-Type': 'application/json'
         }
         
-        # 发送POST请求
+        # Set response accordingly.
         response = requests.post(
             server_url,
             headers=headers,
             json={'jsonData': json.dumps(info)}
         )
         
-        # 检查响应状态
+        # Call print.
         response.raise_for_status()
         
         print(f"Successfully uploaded version info for tag: {info['tag']}")

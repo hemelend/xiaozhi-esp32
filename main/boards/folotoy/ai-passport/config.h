@@ -32,10 +32,10 @@
 // ============================================================================
 // Buttons: UP/DOWN/OK share one ADC pin (GPIO0 / ADC1_CH0) through a resistor
 // ladder with an external 10 kOhm pull-up to 3.3 V. Voltage windows:
-//   UP   ~0 mV      (0-150)
-//   DOWN ~300 mV    (150-447)
-//   OK   ~595 mV    (447-1900)
-//   released ~3300 mV
+// UP ~0 mV (0-150)
+// DOWN ~300 mV (150-447)
+// OK ~595 mV (447-1900)
+// released ~3300 mV
 // ============================================================================
 #define BOOT_BUTTON_GPIO   GPIO_NUM_NC   // no dedicated digital key
 

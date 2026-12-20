@@ -129,7 +129,7 @@ err:
 }
 
 static const st7121_lcd_init_cmd_t vendor_specific_init_default[] = {
-    //  {cmd, { data }, data_size, delay_ms}
+    // {cmd, { data }, data_size, delay_ms}
     {0x60, (uint8_t[]){0x71, 0x21, 0xA2}, 3, 0},
     {0x60, (uint8_t[]){0x71, 0x21, 0xA3}, 3, 0},
     {0x60, (uint8_t[]){0x71, 0x21, 0xA4}, 3, 0},

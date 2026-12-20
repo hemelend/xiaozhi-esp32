@@ -27,7 +27,7 @@
 #define RM69A10_MDCTL_VALUE_DEFAULT (0x01)
 
 static const rm69a10_lcd_init_cmd_t vendor_specific_init_default[] = {
-    //  {cmd, { data }, data_size, delay_ms}
+    // {cmd, { data }, data_size, delay_ms}
     /**** CMD_Page 3 ****/
     {0xFE, (uint8_t[]){0xFD}, 1, 0},
     {0x80, (uint8_t[]){0xFC}, 1, 0},
@@ -44,7 +44,7 @@ static const rm69a10_lcd_init_cmd_t vendor_specific_init_default[] = {
     {0x3A, (uint8_t[]){0x77}, 1, 0}, // interface pixel format 24bit/pixel
 #endif
     // {0x51, (uint8_t[]){0xFE}, 1, 0},
-    {0x51, (uint8_t[]){0x00}, 1, 0}, // 设置屏幕亮度为0
+    {0x51, (uint8_t[]){0x00}, 1, 0}, // Initialize the uint8 t value.
     {0x11, (uint8_t[]){0x00}, 0, 120},
     {0x29, (uint8_t[]){0x00}, 0, 0},
     //============ Gamma END===========
@@ -83,7 +83,7 @@ esp_err_t esp_lcd_new_panel_rm69a10(const esp_lcd_panel_io_handle_t io, const es
                                     esp_lcd_panel_handle_t *ret_panel)
 {
     // ESP_LOGI(TAG, "version: %d.%d.%d", ESP_LCD_RM69A10_VER_MAJOR, ESP_LCD_RM69A10_VER_MINOR,
-    //          ESP_LCD_RM69A10_VER_PATCH);
+    // ESP_LCD_RM69A10_VER_PATCH);
     ESP_RETURN_ON_FALSE(io && panel_dev_config && ret_panel, ESP_ERR_INVALID_ARG, TAG, "invalid arguments");
     rm69a10_vendor_config_t *vendor_config = (rm69a10_vendor_config_t *)panel_dev_config->vendor_config;
     ESP_RETURN_ON_FALSE(vendor_config && vendor_config->mipi_config.dpi_config && vendor_config->mipi_config.dsi_bus, ESP_ERR_INVALID_ARG, TAG,
@@ -155,32 +155,32 @@ static esp_err_t panel_rm69a10_send_init_cmds(rm69a10_panel_t *rm69a10)
     // {
     // case 0:
     // case 2:
-    //     lane_command = RM69A10_DSI_2_LANE;
-    //     break;
+    // lane_command = RM69A10_DSI_2_LANE;
+    // break;
     // case 4:
-    //     lane_command = RM69A10_DSI_4_LANE;
-    //     break;
+    // lane_command = RM69A10_DSI_4_LANE;
+    // break;
     // default:
-    //     ESP_LOGE(TAG, "Invalid lane number %d", rm69a10->lane_num);
-    //     return ESP_ERR_INVALID_ARG;
+    // ESP_LOGE(TAG, "Invalid lane number %d", rm69a10->lane_num);
+    // return ESP_ERR_INVALID_ARG;
     // }
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, RM69A10_PAD_CONTROL, (uint8_t[]){
-    //                                                                            lane_command,
-    //                                                                        },
-    //                                               1),
-    //                     TAG, "send command failed");
+    // lane_command,
+    // },
+    // 1),
+    // TAG, "send command failed");
 
     // vendor specific initialization, it can be different between manufacturers
     // should consult the LCD supplier for initialization sequence code
     // if (rm69a10->init_cmds)
     // {
-    //     init_cmds = rm69a10->init_cmds;
-    //     init_cmds_size = rm69a10->init_cmds_size;
+    // init_cmds = rm69a10->init_cmds;
+    // init_cmds_size = rm69a10->init_cmds_size;
     // }
     // else
     // {
-    //     init_cmds = vendor_specific_init_default;
-    //     init_cmds_size = sizeof(vendor_specific_init_default) / sizeof(rm69a10_lcd_init_cmd_t);
+    // init_cmds = vendor_specific_init_default;
+    // init_cmds_size = sizeof(vendor_specific_init_default) / sizeof(rm69a10_lcd_init_cmd_t);
     // }
 
     init_cmds = vendor_specific_init_default;
@@ -188,27 +188,27 @@ static esp_err_t panel_rm69a10_send_init_cmds(rm69a10_panel_t *rm69a10)
 
     for (int i = 0; i < init_cmds_size; i++)
     {
-        //     // Check if the command has been used or conflicts with the internal
-        //     if (init_cmds[i].data_bytes > 0)
-        //     {
-        //         switch (init_cmds[i].cmd)
-        //         {
-        //         case LCD_CMD_MADCTL:
-        //             is_cmd_overwritten = true;
-        //             rm69a10->madctl_val = ((uint8_t *)init_cmds[i].data)[0];
-        //             break;
-        //         default:
-        //             is_cmd_overwritten = false;
-        //             break;
-        //         }
+        // // Check if the command has been used or conflicts with the internal
+        // if (init_cmds[i].data_bytes > 0)
+        // {
+        // switch (init_cmds[i].cmd)
+        // {
+        // case LCD_CMD_MADCTL:
+        // is_cmd_overwritten = true;
+        // rm69a10->madctl_val = ((uint8_t *)init_cmds[i].data)[0];
+        // break;
+        // default:
+        // is_cmd_overwritten = false;
+        // break;
+        // }
 
-        //         if (is_cmd_overwritten)
-        //         {
-        //             is_cmd_overwritten = false;
-        //             ESP_LOGW(TAG, "The %02Xh command has been used and will be overwritten by external initialization sequence",
-        //                      init_cmds[i].cmd);
-        //         }
-        //     }
+        // if (is_cmd_overwritten)
+        // {
+        // is_cmd_overwritten = false;
+        // ESP_LOGW(TAG, "The %02Xh command has been used and will be overwritten by external initialization sequence",
+        // init_cmds[i].cmd);
+        // }
+        // }
 
         // Send command
         ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, init_cmds[i].cmd, init_cmds[i].data, init_cmds[i].data_bytes), TAG, "send command failed");

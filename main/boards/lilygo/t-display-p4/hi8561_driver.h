@@ -29,15 +29,15 @@ typedef struct
 /**
  * @brief LCD panel vendor configuration.
  *
- * @note  This structure needs to be passed to the `vendor_config` field in `esp_lcd_panel_dev_config_t`.
+ * @note This structure needs to be passed to the `vendor_config` field in `esp_lcd_panel_dev_config_t`.
  *
  */
 typedef struct
 {
     const hi8561_lcd_init_cmd_t *init_cmds; /*!< Pointer to initialization commands array. Set to NULL if using default commands.
-                                             *   The array should be declared as `static const` and positioned outside the function.
-                                             *   Please refer to `vendor_specific_init_default` in source file.
-                                             */
+ * The array should be declared as `static const` and positioned outside the function.
+ * Please refer to `vendor_specific_init_default` in source file.
+ */
     uint16_t init_cmds_size;                /*<! Number of commands in above array */
     struct
     {
@@ -50,15 +50,15 @@ typedef struct
 /**
  * @brief Create LCD panel for model HI8561
  *
- * @note  Vendor specific initialization can be different between manufacturers, should consult the LCD supplier for initialization sequence code.
+ * @note Vendor specific initialization can be different between manufacturers, should consult the LCD supplier for initialization sequence code.
  *
- * @param[in]  io LCD panel IO handle
- * @param[in]  panel_dev_config General panel device configuration
+ * @param[in] io LCD panel IO handle
+ * @param[in] panel_dev_config General panel device configuration
  * @param[out] ret_panel Returned LCD panel handle
  * @return
- *      - ESP_ERR_INVALID_ARG   if parameter is invalid
- *      - ESP_OK                on success
- *      - Otherwise             on fail
+ * - ESP_ERR_INVALID_ARG if parameter is invalid
+ * - ESP_OK on success
+ * - Otherwise on fail
  */
 esp_err_t esp_lcd_new_panel_hi8561(const esp_lcd_panel_io_handle_t io, const esp_lcd_panel_dev_config_t *panel_dev_config,
                                    esp_lcd_panel_handle_t *ret_panel);

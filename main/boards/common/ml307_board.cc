@@ -187,29 +187,7 @@ void Ml307Board::SetPowerSaveLevel(PowerSaveLevel level) {
 }
 
 std::string Ml307Board::GetDeviceStatusJson() {
-    /*
-     * 返回设备状态JSON
-     * 
-     * 返回的JSON结构如下：
-     * {
-     *     "audio_speaker": {
-     *         "volume": 70
-     *     },
-     *     "screen": {
-     *         "brightness": 100,
-     *         "theme": "light"
-     *     },
-     *     "battery": {
-     *         "level": 50,
-     *         "charging": true
-     *     },
-     *     "network": {
-     *         "type": "cellular",
-     *         "carrier": "CHINA MOBILE",
-     *         "csq": 10
-     *     }
-     * }
-     */
+    /* Call GetInstance. */
     auto& board = Board::GetInstance();
     auto root = cJSON_CreateObject();
 

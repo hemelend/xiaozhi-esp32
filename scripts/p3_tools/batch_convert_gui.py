@@ -10,21 +10,21 @@ class AudioConverterApp:
     def __init__(self, master):
         self.master = master
         master.title("音频/P3 批量转换工具")
-        master.geometry("680x600")  # 调整窗口高度
+        master.geometry("680x600")  # Call geometry.
 
-        # 初始化变量
+        # Implement create_widgets.
         self.mode = tk.StringVar(value="audio_to_p3")
         self.output_dir = tk.StringVar()
         self.output_dir.set(os.path.abspath("output"))
         self.enable_loudnorm = tk.BooleanVar(value=True)
         self.target_lufs = tk.DoubleVar(value=-16.0)
 
-        # 创建UI组件
+        # Implement create_widgets.
         self.create_widgets()
         self.redirect_output()
 
     def create_widgets(self):
-        # 模式选择
+        # Set mode frame accordingly.
         mode_frame = ttk.LabelFrame(self.master, text="转换模式")
         mode_frame.grid(row=0, column=0, padx=10, pady=5, sticky="ew")
         
@@ -35,7 +35,7 @@ class AudioConverterApp:
                         value="p3_to_audio", command=self.toggle_settings,
                         width=12).grid(row=0, column=1, padx=5)
 
-        # 响度设置
+        # Set variable accordingly.
         self.loudnorm_frame = ttk.Frame(self.master)
         self.loudnorm_frame.grid(row=1, column=0, padx=10, pady=5, sticky="ew")
         
@@ -46,11 +46,11 @@ class AudioConverterApp:
                  width=6).grid(row=0, column=1, padx=2)
         ttk.Label(self.loudnorm_frame, text="LUFS").grid(row=0, column=2, padx=2)
 
-        # 文件选择
+        # Set file frame accordingly.
         file_frame = ttk.LabelFrame(self.master, text="输入文件")
         file_frame.grid(row=2, column=0, padx=10, pady=5, sticky="nsew")
         
-        # 文件操作按钮
+        # Set width accordingly.
         ttk.Button(file_frame, text="选择文件", command=self.select_files,
                   width=12).grid(row=0, column=0, padx=5, pady=2)
         ttk.Button(file_frame, text="移除选中", command=self.remove_selected,
@@ -58,7 +58,7 @@ class AudioConverterApp:
         ttk.Button(file_frame, text="清空列表", command=self.clear_files,
                   width=12).grid(row=0, column=2, padx=5, pady=2)
 
-        # 文件列表（使用Treeview）
+        # Set show accordingly.
         self.tree = ttk.Treeview(file_frame, columns=("selected", "filename"), 
                                show="headings", height=8)
         self.tree.heading("selected", text="选中", anchor=tk.W)
@@ -68,7 +68,7 @@ class AudioConverterApp:
         self.tree.grid(row=1, column=0, columnspan=3, sticky="nsew", padx=5, pady=2)
         self.tree.bind("<ButtonRelease-1>", self.on_tree_click)
 
-        # 输出目录
+        # Set output frame accordingly.
         output_frame = ttk.LabelFrame(self.master, text="输出目录")
         output_frame.grid(row=3, column=0, padx=10, pady=5, sticky="ew")
         
@@ -77,7 +77,7 @@ class AudioConverterApp:
         ttk.Button(output_frame, text="浏览", command=self.select_output_dir,
                   width=8).grid(row=0, column=1, padx=5)
 
-        # 转换按钮区域
+        # Set button frame accordingly.
         button_frame = ttk.Frame(self.master)
         button_frame.grid(row=4, column=0, padx=10, pady=10, sticky="ew")
         
@@ -86,14 +86,14 @@ class AudioConverterApp:
         ttk.Button(button_frame, text="转换选中文件", command=lambda: self.start_conversion(False),
                   width=15).pack(side=tk.LEFT, padx=5)
 
-        # 日志区域
+        # Set log frame accordingly.
         log_frame = ttk.LabelFrame(self.master, text="日志")
         log_frame.grid(row=5, column=0, padx=10, pady=5, sticky="nsew")
         
         self.log_text = tk.Text(log_frame, height=14, width=80)
         self.log_text.pack(fill=tk.BOTH, expand=True)
 
-        # 配置布局权重
+        # Implement toggle_settings.
         self.master.columnconfigure(0, weight=1)
         self.master.rowconfigure(2, weight=1)
         self.master.rowconfigure(5, weight=3)
@@ -122,7 +122,7 @@ class AudioConverterApp:
         if region == "cell":
             col = self.tree.identify_column(event.x)
             item = self.tree.identify_row(event.y)
-            if col == "#1":  # 点击的是选中列
+            if col == "#1":  # Check this condition.
                 current_val = self.tree.item(item, "values")[0]
                 new_val = "[√]" if current_val == "[ ]" else "[ ]"
                 self.tree.item(item, values=(new_val, self.tree.item(item, "values")[1]))

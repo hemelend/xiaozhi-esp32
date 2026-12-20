@@ -1,6 +1,4 @@
-/*
-    Otto机器人控制器 - MCP协议版本
-*/
+/* Otto robot controller - MCP protocol implementation */
 
 #include <cJSON.h>
 #include <esp_log.h>
@@ -34,7 +32,7 @@ private:
         int speed;
         int direction;
         int amount;
-        char servo_sequence_json[512];  // 用于存储舵机序列的JSON字符串
+        char servo_sequence_json[512];  // Stores the servo sequence as a JSON string
     };
 
     enum ActionType {
@@ -45,9 +43,9 @@ private:
         ACTION_MOONWALK = 5,
         ACTION_BEND = 6,
         ACTION_SHAKE_LEG = 7,
-        ACTION_SIT = 25,  // 坐下
-        ACTION_RADIO_CALISTHENICS = 26,  // 广播体操
-        ACTION_MAGIC_CIRCLE = 27,  // 爱的魔力转圈圈
+        ACTION_SIT = 25,
+        ACTION_RADIO_CALISTHENICS = 26,
+        ACTION_MAGIC_CIRCLE = 27,
         ACTION_UPDOWN = 8,
         ACTION_TIPTOE_SWING = 9,
         ACTION_JITTER = 10,
@@ -57,15 +55,15 @@ private:
         ACTION_HANDS_UP = 14,
         ACTION_HANDS_DOWN = 15,
         ACTION_HAND_WAVE = 16,
-        ACTION_WINDMILL = 20,  // 大风车
-        ACTION_TAKEOFF = 21,   // 起飞
-        ACTION_FITNESS = 22,   // 健身
-        ACTION_GREETING = 23,  // 打招呼
-        ACTION_SHY = 24,        // 害羞
-        ACTION_SHOWCASE = 28,   // 展示动作
+        ACTION_WINDMILL = 20,
+        ACTION_TAKEOFF = 21,
+        ACTION_FITNESS = 22,
+        ACTION_GREETING = 23,
+        ACTION_SHY = 24,
+        ACTION_SHOWCASE = 28,
         ACTION_HOME = 17,
-        ACTION_SERVO_SEQUENCE = 18,  // 舵机序列（自编程）
-        ACTION_WHIRLWIND_LEG = 19    // 旋风腿
+        ACTION_SERVO_SEQUENCE = 18,  // Servo sequence (custom programming)
+        ACTION_WHIRLWIND_LEG = 19
     };
 
     static void ActionTask(void* arg) {
@@ -78,20 +76,20 @@ private:
         while (true) {
             if (xQueueReceive(controller->action_queue_, &params, pdMS_TO_TICKS(1000)) == pdTRUE) {
                 ESP_LOGI(TAG, "执行动作: %d", params.action_type);
-                PowerManager::PauseBatteryUpdate();  // 动作开始时暂停电量更新
+                PowerManager::PauseBatteryUpdate();  // Pause battery updates while actions are in progress
                 controller->is_action_in_progress_ = true;
                 if (params.action_type == ACTION_SERVO_SEQUENCE) {
-                    // 执行舵机序列（自编程）- 仅支持短键名格式
+                    // Execute the servo sequence (custom programming); only the short-key format is supported
                     cJSON* json = cJSON_Parse(params.servo_sequence_json);
                     if (json != nullptr) {
                         ESP_LOGD(TAG, "JSON解析成功，长度=%d", strlen(params.servo_sequence_json));
-                        // 使用短键名 "a" 表示动作数组
+                        // Use the short key "a" for the action array
                         cJSON* actions = cJSON_GetObjectItem(json, "a");
                         if (cJSON_IsArray(actions)) {
                             int array_size = cJSON_GetArraySize(actions);
                             ESP_LOGI(TAG, "执行舵机序列，共%d个动作", array_size);
                             
-                            // 获取序列执行完成后的延迟（短键名 "d"，顶层参数）
+                            // Set sequence delay to 0.
                             int sequence_delay = 0;
                             cJSON* delay_item = cJSON_GetObjectItem(json, "d");
                             if (cJSON_IsNumber(delay_item)) {
@@ -99,33 +97,33 @@ private:
                                 if (sequence_delay < 0) sequence_delay = 0;
                             }
                             
-                            // 初始化当前舵机位置（用于保持未指定的舵机位置）
+                            // Initialize the current servo positions (to preserve servo positions that are not specified)
                             int current_positions[SERVO_COUNT];
                             for (int j = 0; j < SERVO_COUNT; j++) {
-                                current_positions[j] = 90;  // 默认中间位置
+                                current_positions[j] = 90;  // default to the center position
                             }
-                            // 手部舵机默认位置
+                            // Default hand-servo positions
                             current_positions[LEFT_HAND] = 45;
                             current_positions[RIGHT_HAND] = 180 - 45;
                             
                             for (int i = 0; i < array_size; i++) {
                                 cJSON* action_item = cJSON_GetArrayItem(actions, i);
                                 if (cJSON_IsObject(action_item)) {
-                                    // 检查是否为振荡器模式（短键名 "osc"）
+                                    // Set osc item to cJSON_GetObjectItem(action_item, "osc").
                                     cJSON* osc_item = cJSON_GetObjectItem(action_item, "osc");
                                     if (cJSON_IsObject(osc_item)) {
-                                        // 振荡器模式 - 使用Execute2，以绝对角度为中心振荡
+                                        // Oscillator mode: use Execute2 and oscillate around absolute angles
                                         int amplitude[SERVO_COUNT] = {0};
                                         int center_angle[SERVO_COUNT] = {0};
                                         double phase_diff[SERVO_COUNT] = {0};
-                                        int period = 300;  // 默认周期300毫秒
-                                        float steps = 8.0;  // 默认步数8.0
+                                        int period = 300;  // Set period to 300.
+                                        float steps = 8.0;  // Default step count8.0
                                         
                                         const char* servo_names[] = {"ll", "rl", "lf", "rf", "lh", "rh"};
                                         
-                                        // 读取振幅（短键名 "a"），默认0度
+                                        // Repeat while the loop condition applies.
                                         for (int j = 0; j < SERVO_COUNT; j++) {
-                                            amplitude[j] = 0;  // 默认振幅0度
+                                            amplitude[j] = 0;  // Set amplitude to 0.
                                         }
                                         cJSON* amp_item = cJSON_GetObjectItem(osc_item, "a");
                                         if (cJSON_IsObject(amp_item)) {
@@ -140,9 +138,9 @@ private:
                                             }
                                         }
                                         
-                                        // 读取中心角度（短键名 "o"），默认90度（绝对角度0-180度）
+                                        // Repeat while the loop condition applies.
                                         for (int j = 0; j < SERVO_COUNT; j++) {
-                                            center_angle[j] = 90;  // 默认中心角度90度（中间位置）
+                                            center_angle[j] = 90;  // Set center angle to 90.
                                         }
                                         cJSON* center_item = cJSON_GetObjectItem(osc_item, "o");
                                         if (cJSON_IsObject(center_item)) {
@@ -157,8 +155,8 @@ private:
                                             }
                                         }
                                         
-                                        // 安全检查：防止左右腿脚同时做大幅度振荡（振幅检查）
-                                        const int LARGE_AMPLITUDE_THRESHOLD = 40;  // 大幅度振幅阈值：40度
+                                        // Safety check: Prevent simultaneous large-amplitude oscillation of both legs and feet (amplitude check)
+                                        const int LARGE_AMPLITUDE_THRESHOLD = 40;  // Set LARGE AMPLITUDE THRESHOLD to 40.
                                         bool left_leg_large = amplitude[LEFT_LEG] >= LARGE_AMPLITUDE_THRESHOLD;
                                         bool right_leg_large = amplitude[RIGHT_LEG] >= LARGE_AMPLITUDE_THRESHOLD;
                                         bool left_foot_large = amplitude[LEFT_FOOT] >= LARGE_AMPLITUDE_THRESHOLD;
@@ -166,68 +164,68 @@ private:
                                         
                                         if (left_leg_large && right_leg_large) {
                                             ESP_LOGW(TAG, "检测到左右腿同时大幅度振荡，限制右腿振幅");
-                                            amplitude[RIGHT_LEG] = 0;  // 禁止右腿振荡
+                                            amplitude[RIGHT_LEG] = 0;  // Disable right-leg oscillation
                                         }
                                         if (left_foot_large && right_foot_large) {
                                             ESP_LOGW(TAG, "检测到左右脚同时大幅度振荡，限制右脚振幅");
-                                            amplitude[RIGHT_FOOT] = 0;  // 禁止右脚振荡
+                                            amplitude[RIGHT_FOOT] = 0;  // Disable right-foot oscillation
                                         }
                                         
-                                        // 读取相位差（短键名 "ph"，单位为度，转换为弧度）
+                                        // Set phase item to cJSON_GetObjectItem(osc_item, "ph").
                                         cJSON* phase_item = cJSON_GetObjectItem(osc_item, "ph");
                                         if (cJSON_IsObject(phase_item)) {
                                             for (int j = 0; j < SERVO_COUNT; j++) {
                                                 cJSON* phase_value = cJSON_GetObjectItem(phase_item, servo_names[j]);
                                                 if (cJSON_IsNumber(phase_value)) {
-                                                    // 将度数转换为弧度
+                                                    // Convert degrees to radians
                                                     phase_diff[j] = phase_value->valuedouble * 3.141592653589793 / 180.0;
                                                 }
                                             }
                                         }
                                         
-                                        // 读取周期（短键名 "p"），范围100-3000毫秒
+                                        // Set period item to cJSON_GetObjectItem(osc_item, "p").
                                         cJSON* period_item = cJSON_GetObjectItem(osc_item, "p");
                                         if (cJSON_IsNumber(period_item)) {
                                             period = period_item->valueint;
                                             if (period < 100) period = 100;
-                                            if (period > 3000) period = 3000;  // 与描述一致，限制3000毫秒
+                                            if (period > 3000) period = 3000;  // Set period to 3000.
                                         }
                                         
-                                        // 读取周期数（短键名 "c"），范围0.1-20.0
+                                        // Set steps item to cJSON_GetObjectItem(osc_item, "c").
                                         cJSON* steps_item = cJSON_GetObjectItem(osc_item, "c");
                                         if (cJSON_IsNumber(steps_item)) {
                                             steps = (float)steps_item->valuedouble;
                                             if (steps < 0.1) steps = 0.1;
-                                            if (steps > 20.0) steps = 20.0;  // 与描述一致，限制20.0
+                                            if (steps > 20.0) steps = 20.0;  // Clamp consistently with the value description to20.0
                                         }
                                         
-                                        // 执行振荡 - 使用Execute2，以绝对角度为中心
+                                        // Call ESP_LOGI.
                                         ESP_LOGI(TAG, "执行振荡动作%d: period=%d, steps=%.1f", i, period, steps);
                                         controller->otto_.Execute2(amplitude, center_angle, period, phase_diff, steps);
                                         
-                                        // 振荡后更新位置（使用center_angle作为最终位置）
+                                        // Update positions after oscillation (Usecenter_angleas the final positions)
                                         for (int j = 0; j < SERVO_COUNT; j++) {
                                             current_positions[j] = center_angle[j];
                                         }
                                     } else {
-                                        // 普通移动模式
-                                        // 从当前位置数组复制，保持未指定的舵机位置
+                                        // Normal movement mode
+                                        // Copy from the current-position array, preserving servo positions that are not specified
                                         int servo_target[SERVO_COUNT];
                                         for (int j = 0; j < SERVO_COUNT; j++) {
                                             servo_target[j] = current_positions[j];
                                         }
                                         
-                                        // 从JSON中读取舵机位置（短键名 "s"）
+                                        // Set servos item to cJSON_GetObjectItem(action_item, "s").
                                         cJSON* servos_item = cJSON_GetObjectItem(action_item, "s");
                                         if (cJSON_IsObject(servos_item)) {
-                                            // 短键名：ll/rl/lf/rf/lh/rh
+                                            // Declare the char value.
                                             const char* servo_names[] = {"ll", "rl", "lf", "rf", "lh", "rh"};
                                             
                                             for (int j = 0; j < SERVO_COUNT; j++) {
                                                 cJSON* servo_value = cJSON_GetObjectItem(servos_item, servo_names[j]);
                                                 if (cJSON_IsNumber(servo_value)) {
                                                     int position = servo_value->valueint;
-                                                    // 限制位置范围在0-180度
+                                                    // Check this condition.
                                                     if (position >= 0 && position <= 180) {
                                                         servo_target[j] = position;
                                                     }
@@ -235,28 +233,28 @@ private:
                                             }
                                         }
                                                                                                                     
-                                        // 获取移动速度（短键名 "v"，默认1000毫秒）
+                                        // Set speed to 1000.
                                         int speed = 1000;
                                         cJSON* speed_item = cJSON_GetObjectItem(action_item, "v");
                                         if (cJSON_IsNumber(speed_item)) {
                                             speed = speed_item->valueint;
-                                            if (speed < 100) speed = 100;  // 最小100毫秒
-                                            if (speed > 3000) speed = 3000;  // 最大3000毫秒
+                                            if (speed < 100) speed = 100;  // Set speed to 100.
+                                            if (speed > 3000) speed = 3000;  // Set speed to 3000.
                                         }
                                         
-                                        // 执行舵机移动
+                                        // Call ESP_LOGI.
                                         ESP_LOGI(TAG, "执行动作%d: ll=%d, rl=%d, lf=%d, rf=%d, v=%d",
                                                  i, servo_target[LEFT_LEG], servo_target[RIGHT_LEG],
                                                  servo_target[LEFT_FOOT], servo_target[RIGHT_FOOT], speed);
                                         controller->otto_.MoveServos(speed, servo_target);
                                         
-                                        // 更新当前位置数组，用于下一个动作
+                                        // Repeat while the loop condition applies.
                                         for (int j = 0; j < SERVO_COUNT; j++) {
                                             current_positions[j] = servo_target[j];
                                         }
                                     }
                                     
-                                    // 获取动作后的延迟时间（短键名 "d"）
+                                    // Set delay after to 0.
                                     int delay_after = 0;
                                     cJSON* delay_item = cJSON_GetObjectItem(action_item, "d");
                                     if (cJSON_IsNumber(delay_item)) {
@@ -264,7 +262,7 @@ private:
                                         if (delay_after < 0) delay_after = 0;
                                     }
                                     
-                                    // 动作后的延迟（最后一个动作后不延迟）
+                                    // Check this condition.
                                     if (delay_after > 0 && i < array_size - 1) {
                                         ESP_LOGI(TAG, "动作%d执行完成，延迟%d毫秒", i, delay_after);
                                         vTaskDelay(pdMS_TO_TICKS(delay_after));
@@ -272,9 +270,9 @@ private:
                                 }
                             }
                             
-                            // 序列执行完成后的延迟（用于序列之间的停顿）
+                            // Check this condition.
                             if (sequence_delay > 0) {
-                                // 检查队列中是否还有待执行的序列
+                                // Set queue count to uxQueueMessagesWaiting(controller->action_queue_).
                                 UBaseType_t queue_count = uxQueueMessagesWaiting(controller->action_queue_);
                                 if (queue_count > 0) {
                                     ESP_LOGI(TAG, "序列执行完成，延迟%d毫秒后执行下一个序列（队列中还有%d个序列）", 
@@ -282,14 +280,14 @@ private:
                                     vTaskDelay(pdMS_TO_TICKS(sequence_delay));
                                 }
                             }
-                            // 释放JSON内存
+                            // Call cJSON_Delete.
                             cJSON_Delete(json);
                         } else {
                             ESP_LOGE(TAG, "舵机序列格式错误: 'a'不是数组");
                             cJSON_Delete(json);
                         }
                     } else {
-                        // 获取cJSON的错误信息
+                        // Set error ptr to cJSON_GetErrorPtr().
                         const char* error_ptr = cJSON_GetErrorPtr();
                         int json_len = strlen(params.servo_sequence_json);
                         ESP_LOGE(TAG, "解析舵机序列JSON失败，长度=%d，错误位置: %s", json_len, 
@@ -297,7 +295,7 @@ private:
                         ESP_LOGE(TAG, "JSON内容: %s", params.servo_sequence_json);
                     }
                 } else {
-                    // 执行预定义动作
+                    // Dispatch based on the selector value.
                     switch (params.action_type) {
                         case ACTION_WALK:
                             controller->otto_.Walk(params.steps, params.speed, params.direction,
@@ -410,7 +408,7 @@ private:
                         if (params.action_type != ACTION_HOME && params.action_type != ACTION_SERVO_SEQUENCE) {
                             UBaseType_t pending_actions =
                                 uxQueueMessagesWaiting(controller->action_queue_);
-                            // 如果后面还有动作，先不归位，避免“动作末尾急停+马上再启动”
+                            // Check this condition.
                             if (pending_actions == 0) {
                                 controller->otto_.Home(params.action_type != ACTION_HANDS_UP);
                             }
@@ -418,7 +416,7 @@ private:
                     }
                 }
                 controller->is_action_in_progress_ = false;
-                PowerManager::ResumeBatteryUpdate();  // 动作结束时恢复电量更新
+                PowerManager::ResumeBatteryUpdate();  // Call ResumeBatteryUpdate.
                 vTaskDelay(pdMS_TO_TICKS(20));
             }
         }
@@ -432,7 +430,7 @@ private:
     }
 
     void QueueAction(int action_type, int steps, int speed, int direction, int amount) {
-        // 检查手部动作
+        // CheckHand actions
         if ((action_type >= ACTION_HANDS_UP && action_type <= ACTION_HAND_WAVE) || 
             (action_type == ACTION_WINDMILL) || (action_type == ACTION_TAKEOFF) || 
             (action_type == ACTION_FITNESS) || (action_type == ACTION_GREETING) ||
@@ -459,7 +457,7 @@ private:
         }
         
         int input_len = strlen(servo_sequence_json);
-        const int buffer_size = 512;  // servo_sequence_json数组大小
+        const int buffer_size = 512;  // Set buffer size to 512.
         ESP_LOGI(TAG, "队列舵机序列，输入长度=%d，缓冲区大小=%d", input_len, buffer_size);
         
         if (input_len >= buffer_size) {
@@ -473,7 +471,7 @@ private:
         }
         
         OttoActionParams params = {ACTION_SERVO_SEQUENCE, 0, 0, 0, 0, ""};
-        // 复制JSON字符串到结构体中（限制长度）
+        // Call strncpy.
         strncpy(params.servo_sequence_json, servo_sequence_json, sizeof(params.servo_sequence_json) - 1);
         params.servo_sequence_json[sizeof(params.servo_sequence_json) - 1] = '\0';
         
@@ -521,7 +519,7 @@ public:
 
         action_queue_ = xQueueCreate(10, sizeof(OttoActionParams));
 
-        QueueAction(ACTION_HOME, 1, 1000, 1, 0);  // direction=1表示复位手部
+        QueueAction(ACTION_HOME, 1, 1000, 1, 0);  // Call QueueAction.
 
         RegisterMcpTools();
     }
@@ -531,7 +529,7 @@ public:
 
         ESP_LOGI(TAG, "开始注册MCP工具...");
 
-        // 统一动作工具（除了舵机序列外的所有动作）
+        // Call AddTool.
         mcp_server.AddTool("self.otto.action",
                            "执行机器人动作。action: 动作名称；根据动作类型提供相应参数：direction: 方向，1=前进/左转，-1=后退/右转；0=左右同时"
                            "steps: 动作步数，1-100；speed: 动作速度，100-3000，数值越小越快；amount: 动作幅度，0-170；arm_swing: 手臂摆动幅度，0-170；"
@@ -552,14 +550,14 @@ public:
                            }),
                            [this](const PropertyList& properties) -> ReturnValue {
                                std::string action = properties["action"].value<std::string>();
-                               // 所有参数都有默认值，直接访问即可
+                               // Set steps to properties["steps"].value<int>().
                                int steps = properties["steps"].value<int>();
                                int speed = properties["speed"].value<int>();
                                int direction = properties["direction"].value<int>();
                                int amount = properties["amount"].value<int>();
                                int arm_swing = properties["arm_swing"].value<int>();
 
-                               // 基础移动动作
+                               // Check this condition.
                                if (action == "walk") {
                                    QueueAction(ACTION_WALK, steps, speed, direction, arm_swing);
                                    return true;
@@ -588,7 +586,7 @@ public:
                                    QueueAction(ACTION_WHIRLWIND_LEG, steps, speed, 0, amount);
                                    return true;
                                }
-                               // 固定动作
+                               // Check this condition.
                                else if (action == "sit") {
                                    QueueAction(ACTION_SIT, 1, 0, 0, 0);
                                    return true;
@@ -599,7 +597,7 @@ public:
                                    QueueAction(ACTION_HOME, 1, 1000, 1, 0);
                                    return true;
                                }
-                               // 手部动作
+                               // Hand actions
                                else if (action == "hands_up") {
                                    if (!has_hands_) {
                                        return "错误：此动作需要手部舵机支持";
@@ -666,7 +664,7 @@ public:
                            });
 
 
-        // 舵机序列工具（支持分段发送，每次发送一个序列，自动排队执行）
+        // Call AddTool.
         mcp_server.AddTool(
             "self.otto.servo_sequences",
             "AI自定义动作编程（即兴动作）。支持分段发送序列：超过5个序列建议AI可以连续多次调用此工具，每次发送一个短序列，系统会自动排队按顺序执行。支持普通移动和振荡器两种模式。"
@@ -700,8 +698,8 @@ public:
                                    "{\"a\":[{\"s\":{\"ll\":90,\"rl\":90},\"v\":1000}]}")}),
             [this](const PropertyList& properties) -> ReturnValue {
                 std::string sequence = properties["sequence"].value<std::string>();
-                // 检查是否是JSON对象（可能是字符串格式或已解析的对象）
-                // 如果sequence是JSON字符串，直接使用；如果是对象字符串，也需要使用
+                // Call QueueServoSequence.
+                // Call QueueServoSequence.
                 QueueServoSequence(sequence.c_str());
                 return true;
             });
@@ -714,7 +712,7 @@ public:
                                    action_task_handle_ = nullptr;
                                }
                                is_action_in_progress_ = false;
-                               PowerManager::ResumeBatteryUpdate();  // 停止动作时恢复电量更新
+                               PowerManager::ResumeBatteryUpdate();  // Call ResumeBatteryUpdate.
                                xQueueReset(action_queue_);
 
                                QueueAction(ACTION_HOME, 1, 1000, 1, 0);
@@ -734,7 +732,7 @@ public:
 
                 ESP_LOGI(TAG, "设置舵机微调: %s = %d度", servo_type.c_str(), trim_value);
 
-                // 获取当前所有微调值
+                // Call settings.
                 Settings settings("otto_trims", true);
                 int left_leg = settings.GetInt("left_leg", 0);
                 int right_leg = settings.GetInt("right_leg", 0);
@@ -743,7 +741,7 @@ public:
                 int left_hand = settings.GetInt("left_hand", 0);
                 int right_hand = settings.GetInt("right_hand", 0);
 
-                // 更新指定舵机的微调值
+                // Check this condition.
                 if (servo_type == "left_leg") {
                     left_leg = trim_value;
                     settings.SetInt("left_leg", left_leg);

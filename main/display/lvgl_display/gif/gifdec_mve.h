@@ -11,13 +11,13 @@ extern "C" {
 #endif
 
 /*********************
- *      INCLUDES
+ * INCLUDES
  *********************/
 #include <stdint.h>
 #include "../../misc/lv_color.h"
 
 /*********************
- *      DEFINES
+ * DEFINES
  *********************/
 
 #define GIFDEC_FILL_BG(dst, w, h, stride, color, opa) \
@@ -27,11 +27,11 @@ extern "C" {
     _gifdec_render_frame_mve(dst, w, h, stride, frame, pattern, tindex)
 
 /**********************
- *      MACROS
+ * MACROS
  **********************/
 
 /**********************
- *      TYPEDEFS
+ * TYPEDEFS
  **********************/
 
 /**********************

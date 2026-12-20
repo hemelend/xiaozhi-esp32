@@ -166,7 +166,7 @@ void CustomLcdDisplay::lvgl_port_flush_callback(lv_display_t *drv, const lv_area
 
             if (0 == i) {
                 // if (disp_ctx->draw_wait_cb) {
-                //     disp_ctx->draw_wait_cb(disp_ctx->panel_handle->user_data);
+                // disp_ctx->draw_wait_cb(disp_ctx->panel_handle->user_data);
                 // }
                 xSemaphoreGive(trans_done_sem);
             }
@@ -194,7 +194,7 @@ void CustomLcdDisplay::lvgl_port_flush_callback(lv_display_t *drv, const lv_area
 CustomLcdDisplay::CustomLcdDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_handle_t panel,
                            int width, int height, int offset_x, int offset_y, bool mirror_x, bool mirror_y, bool swap_xy)
     : LcdDisplay(panel_io, panel, width, height) {
-    //     width_ = width;
+    // width_ = width;
     // height_ = height;
 
     // draw white

@@ -36,13 +36,13 @@ private:
             return;
         }
 
-        // 如果电池电量数据不足，则读取电池电量数据
+        // Check this condition.
         if (adc_values_.size() < kBatteryAdcDataCount) {
             ReadBatteryAdcData();
             return;
         }
 
-        // 如果电池电量数据充足，则每 kBatteryAdcInterval 个 tick 读取一次电池电量数据
+        // Increment the ticks .
         ticks_++;
         if (ticks_ % kBatteryAdcInterval == 0) {
             ReadBatteryAdcData();
@@ -66,7 +66,7 @@ private:
 
         adc_value = temp_val / 10;
         
-        // 将 ADC 值添加到队列中
+        // Call push_back.
         adc_values_.push_back(adc_value);
         if (adc_values_.size() > kBatteryAdcDataCount) {
             adc_values_.erase(adc_values_.begin());
@@ -77,12 +77,12 @@ private:
         }
         average_adc /= adc_values_.size();
 
-        // 定义电池电量区间
+        // Declare the struct value.
         const struct {
             uint16_t adc;
             uint8_t level;
         } levels[] = {
-            {2951, 0},  /*  3.80V */
+            {2951, 0},  /* 3.80V */
             {3019, 20},
             {3037, 40},
             {3091, 60}, /* 3.88 */
@@ -90,15 +90,15 @@ private:
             {3231, 100}
         };
 
-        // 低于最低值时
+        // Check this condition.
         if (average_adc < levels[0].adc) {
             battery_level_ = 0;
         }
-        // 高于最高值时
+        // Check this condition.
         else if (average_adc >= levels[5].adc) {
             battery_level_ = 100;
         } else {
-            // 线性插值计算中间值
+            // Repeat while the loop condition applies.
             for (int i = 0; i < 5; i++) {
                 if (average_adc >= levels[i].adc && average_adc < levels[i+1].adc) {
                     float ratio = static_cast<float>(average_adc - levels[i].adc) / (levels[i+1].adc - levels[i].adc);
@@ -128,7 +128,7 @@ public:
     esp_timer_handle_t timer_handle_;
     uint16_t low_voltage_ = 2877;
     PowerManager(gpio_num_t pin) : charging_pin_(pin) {
-        // 创建电池电量检查定时器
+        // Set timer args to {.
         esp_timer_create_args_t timer_args = {
             .callback = [](void* arg) {
                 PowerManager* self = static_cast<PowerManager*>(arg);
@@ -142,7 +142,7 @@ public:
         ESP_ERROR_CHECK(esp_timer_create(&timer_args, &timer_handle_));
         ESP_ERROR_CHECK(esp_timer_start_periodic(timer_handle_, 1000000));
 
-        // 初始化 ADC
+        // Initialize ADC
         adc_oneshot_unit_init_cfg_t init_config = {
             .unit_id = ADC_UNIT_1,
             .ulp_mode = ADC_ULP_MODE_DISABLE,
@@ -167,7 +167,7 @@ public:
     }
 
     bool IsCharging() {
-        // 如果电量已经满了，则不再显示充电中
+        // Check this condition.
         if (battery_level_ == 100) {
             return false;
         }
@@ -175,7 +175,7 @@ public:
     }
 
     bool IsDischarging() {
-        // 没有区分充电和放电，所以直接返回相反状态
+        // Return the result.
         return !is_charging_;
     }
 

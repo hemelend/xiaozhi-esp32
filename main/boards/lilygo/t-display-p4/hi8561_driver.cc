@@ -27,7 +27,7 @@
 #define HI8561_MDCTL_VALUE_DEFAULT (0x01)
 
 static const hi8561_lcd_init_cmd_t vendor_specific_init_default[] = {
-    //  {cmd, { data }, data_size, delay_ms}
+    // {cmd, { data }, data_size, delay_ms}
     /**** CMD_Page 3 ****/
     {0xDF, (uint8_t[]){0x90, 0x69, 0xF9}, 3, 0},
     {0xDE, (uint8_t[]){0x00}, 1, 0},
@@ -120,7 +120,7 @@ esp_err_t esp_lcd_new_panel_hi8561(const esp_lcd_panel_io_handle_t io, const esp
                                    esp_lcd_panel_handle_t *ret_panel)
 {
     // ESP_LOGI(TAG, "version: %d.%d.%d", ESP_LCD_hi8561_VER_MAJOR, ESP_LCD_hi8561_VER_MINOR,
-    //          ESP_LCD_hi8561_VER_PATCH);
+    // ESP_LCD_hi8561_VER_PATCH);
     ESP_RETURN_ON_FALSE(io && panel_dev_config && ret_panel, ESP_ERR_INVALID_ARG, TAG, "invalid arguments");
     hi8561_vendor_config_t *vendor_config = (hi8561_vendor_config_t *)panel_dev_config->vendor_config;
     ESP_RETURN_ON_FALSE(vendor_config && vendor_config->mipi_config.dpi_config && vendor_config->mipi_config.dsi_bus, ESP_ERR_INVALID_ARG, TAG,
@@ -193,32 +193,32 @@ static esp_err_t panel_hi8561_send_init_cmds(hi8561_panel_t *hi8561)
     // {
     // case 0:
     // case 2:
-    //     lane_command = HI8561_DSI_2_LANE;
-    //     break;
+    // lane_command = HI8561_DSI_2_LANE;
+    // break;
     // case 4:
-    //     lane_command = HI8561_DSI_4_LANE;
-    //     break;
+    // lane_command = HI8561_DSI_4_LANE;
+    // break;
     // default:
-    //     ESP_LOGE(TAG, "Invalid lane number %d", hi8561->lane_num);
-    //     return ESP_ERR_INVALID_ARG;
+    // ESP_LOGE(TAG, "Invalid lane number %d", hi8561->lane_num);
+    // return ESP_ERR_INVALID_ARG;
     // }
     // ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, HI8561_PAD_CONTROL, (uint8_t[]){
-    //                                                                           lane_command,
-    //                                                                       },
-    //                                               1),
-    //                     TAG, "send command failed");
+    // lane_command,
+    // },
+    // 1),
+    // TAG, "send command failed");
 
     // vendor specific initialization, it can be different between manufacturers
     // should consult the LCD supplier for initialization sequence code
     // if (hi8561->init_cmds)
     // {
-    //     init_cmds = hi8561->init_cmds;
-    //     init_cmds_size = hi8561->init_cmds_size;
+    // init_cmds = hi8561->init_cmds;
+    // init_cmds_size = hi8561->init_cmds_size;
     // }
     // else
     // {
-    //     init_cmds = vendor_specific_init_default;
-    //     init_cmds_size = sizeof(vendor_specific_init_default) / sizeof(hi8561_lcd_init_cmd_t);
+    // init_cmds = vendor_specific_init_default;
+    // init_cmds_size = sizeof(vendor_specific_init_default) / sizeof(hi8561_lcd_init_cmd_t);
     // }
 
     init_cmds = vendor_specific_init_default;
@@ -226,27 +226,27 @@ static esp_err_t panel_hi8561_send_init_cmds(hi8561_panel_t *hi8561)
 
     for (int i = 0; i < init_cmds_size; i++)
     {
-        //     // Check if the command has been used or conflicts with the internal
-        //     if (init_cmds[i].data_bytes > 0)
-        //     {
-        //         switch (init_cmds[i].cmd)
-        //         {
-        //         case LCD_CMD_MADCTL:
-        //             is_cmd_overwritten = true;
-        //             hi8561->madctl_val = ((uint8_t *)init_cmds[i].data)[0];
-        //             break;
-        //         default:
-        //             is_cmd_overwritten = false;
-        //             break;
-        //         }
+        // // Check if the command has been used or conflicts with the internal
+        // if (init_cmds[i].data_bytes > 0)
+        // {
+        // switch (init_cmds[i].cmd)
+        // {
+        // case LCD_CMD_MADCTL:
+        // is_cmd_overwritten = true;
+        // hi8561->madctl_val = ((uint8_t *)init_cmds[i].data)[0];
+        // break;
+        // default:
+        // is_cmd_overwritten = false;
+        // break;
+        // }
 
-        //         if (is_cmd_overwritten)
-        //         {
-        //             is_cmd_overwritten = false;
-        //             ESP_LOGW(TAG, "The %02Xh command has been used and will be overwritten by external initialization sequence",
-        //                      init_cmds[i].cmd);
-        //         }
-        //     }
+        // if (is_cmd_overwritten)
+        // {
+        // is_cmd_overwritten = false;
+        // ESP_LOGW(TAG, "The %02Xh command has been used and will be overwritten by external initialization sequence",
+        // init_cmds[i].cmd);
+        // }
+        // }
 
         esp_lcd_panel_io_tx_param(io, init_cmds[i].cmd, init_cmds[i].data, init_cmds[i].data_bytes);
         vTaskDelay(pdMS_TO_TICKS(init_cmds[i].delay_ms));

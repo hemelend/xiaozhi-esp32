@@ -82,7 +82,7 @@ static void co5300_rounder_event_cb(lv_event_t *event) {
     area->y2 = ((area->y2 >> 1) << 1) + 1;
 }
 
-// 在waveshare_amoled_1_8类之前添加新的显示类
+// Declare the CustomLcdDisplay type.
 class CustomLcdDisplay : public SpiLcdDisplay {
 public:
     CustomLcdDisplay(esp_lcd_panel_io_handle_t io_handle,
@@ -237,7 +237,7 @@ private:
         esp_lcd_panel_io_handle_t panel_io = nullptr;
         esp_lcd_panel_handle_t panel = nullptr;
 
-        // 液晶屏控制IO初始化
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install panel IO");
         esp_lcd_panel_io_spi_config_t io_config = {};
         io_config.cs_gpio_num = EXAMPLE_PIN_NUM_LCD_CS;
@@ -252,7 +252,7 @@ private:
         io_config.flags.quad_mode = true;
         ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI2_HOST, &io_config, &panel_io));
 
-        // 初始化液晶屏驱动芯片
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install CO5300 LCD driver");
         const co5300_vendor_config_t vendor_config = {
             .init_cmds = co5300_lcd_init_cmds,
@@ -324,7 +324,7 @@ private:
         ESP_LOGI(TAG, "Touch panel initialized successfully");
     }
 
-    // 初始化工具
+    // Call InitializeTools.
     void InitializeTools() {
         auto &mcp_server = McpServer::GetInstance();
         mcp_server.AddTool("self.system.reconfigure_wifi",

@@ -98,7 +98,7 @@ CustomLcdDisplay::CustomLcdDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_p
 
     buffer = (uint8_t *) malloc(lcd_spi_data.buffer_len);
     assert(buffer);
-    display_ = lv_display_create(width, height); /* 以水平和垂直分辨率（像素）进行基本初始化 */
+    display_ = lv_display_create(width, height); /* Call lv_display_set_flush_cb. */
     lv_display_set_flush_cb(display_, lvgl_flush_cb);
     lv_display_set_user_data(display_, this);
 
@@ -112,7 +112,7 @@ CustomLcdDisplay::CustomLcdDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_p
     EPD_Clear();
     EPD_Display();
     EPD_DisplayPartBaseImage();
-    EPD_Init_Partial(); // 局部刷新初始化
+    EPD_Init_Partial(); // Call EPD_Init_Partial.
 
     lvgl_port_unlock();
     if (display_ == nullptr) {
@@ -177,7 +177,7 @@ void CustomLcdDisplay::spi_port_init() {
 void CustomLcdDisplay::read_busy() {
     int busy = lcd_spi_data.busy;
     while (gpio_get_level((gpio_num_t) busy) == 1) {
-        vTaskDelay(pdMS_TO_TICKS(150)); // LOW: idle, HIGH: busy   100ms-200ms
+        vTaskDelay(pdMS_TO_TICKS(150)); // LOW: idle, HIGH: busy 100ms-200ms
     }
 }
 

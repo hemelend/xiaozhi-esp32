@@ -48,7 +48,7 @@ class Pmic : public Axp2101 {
             WriteReg(0x96, (1500 - 500) / 100);
             WriteReg(0x97, (2800 - 500) / 100);
     
-            // Enable ALDO1 BLDO1 BLDO2 
+            // Enable ALDO1 BLDO1 BLDO2
             WriteReg(0x90, 0x31);
         
             WriteReg(0x64, 0x02); // CV charger voltage setting to 4.1V
@@ -68,9 +68,9 @@ typedef struct {
 
 typedef struct {
     const st7796_lcd_init_cmd_t *init_cmds;     /*!< Pointer to initialization commands array. Set to NULL if using default commands.
-                                                 *   The array should be declared as `static const` and positioned outside the function.
-                                                 *   Please refer to `vendor_specific_init_default` in source file.
-                                                 */
+ * The array should be declared as `static const` and positioned outside the function.
+ * Please refer to `vendor_specific_init_default` in source file.
+ */
     uint16_t init_cmds_size;                    /*<! Number of commands in above array */
 } st7796_vendor_config_t;
 
@@ -215,7 +215,7 @@ private:
     void InitializeLcdDisplay() {
         esp_lcd_panel_io_handle_t panel_io = nullptr;
         esp_lcd_panel_handle_t panel = nullptr;
-        // 液晶屏控制IO初始化
+        // Call ESP_LOGI.
         ESP_LOGI(TAG, "Install panel IO");
         esp_lcd_panel_io_spi_config_t io_config = {};
         io_config.cs_gpio_num = DISPLAY_CS_PIN;
@@ -232,7 +232,7 @@ private:
             .init_cmds_size = sizeof(st7796_lcd_init_cmds) / sizeof(st7796_lcd_init_cmd_t),
         };      
 
-        // 初始化液晶屏驱动芯片
+        // Call ESP_LOGI.
         ESP_LOGI(TAG, "Install LCD driver");
         esp_lcd_panel_dev_config_t panel_config = {};
         panel_config.reset_gpio_num = DISPLAY_RST_PIN;
@@ -274,7 +274,7 @@ private:
 #endif
     }
 
-    // 初始化工具
+    // Call InitializeTools.
     void InitializeTools() {
         auto &mcp_server = McpServer::GetInstance();
         mcp_server.AddTool("self.system.reconfigure_wifi",

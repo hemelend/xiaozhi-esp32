@@ -38,9 +38,9 @@ GpioLed::GpioLed(gpio_num_t gpio, int output_invert, ledc_timer_t timer_num, led
     assert(gpio != GPIO_NUM_NC);
 
     /*
-     * Prepare and set configuration of timers
-     * that will be used by LED Controller
-     */
+ * Prepare and set configuration of timers
+ * that will be used by LED Controller
+ */
     ledc_timer_config_t ledc_timer = {};
     ledc_timer.duty_resolution = LEDC_TIMER_13_BIT;  // resolution of PWM duty
     ledc_timer.freq_hz = 4000;                      // frequency of PWM signal

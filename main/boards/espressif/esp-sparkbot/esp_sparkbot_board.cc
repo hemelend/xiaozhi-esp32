@@ -92,7 +92,7 @@ private:
         esp_lcd_panel_io_handle_t panel_io = nullptr;
         esp_lcd_panel_handle_t panel = nullptr;
 
-        // 液晶屏控制IO初始化
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install panel IO");
         esp_lcd_panel_io_spi_config_t io_config = {};
         io_config.cs_gpio_num = DISPLAY_CS_GPIO;
@@ -104,7 +104,7 @@ private:
         io_config.lcd_param_bits = 8;
         ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI3_HOST, &io_config, &panel_io));
 
-        // 初始化液晶屏驱动芯片
+        // Call ESP_LOGD.
         ESP_LOGD(TAG, "Install LCD driver");
 
         esp_lcd_panel_dev_config_t panel_config = {};
@@ -143,10 +143,10 @@ private:
             .xclk_io = SPARKBOT_CAMERA_XCLK,
         };
 
-        // 复用 I2C 总线
+        // Set sccb config to {.
         esp_video_init_sccb_config_t sccb_config = {
-            .init_sccb = false,      // 不初始化新的 SCCB，使用现有的 I2C 总线
-            .i2c_handle = i2c_bus_,  // 使用现有的 I2C 总线句柄
+            .init_sccb = false,      // Set init sccb to false.
+            .i2c_handle = i2c_bus_,  // Set i2c handle to i2c_bus_.
             .freq = 100000,          // 100kHz
         };
 
@@ -167,16 +167,13 @@ private:
         camera_ = new EspVideo(video_config);
 
         Settings settings("sparkbot", false);
-        // 考虑到部分复刻使用了不可动摄像头的设计，默认启用翻转
+        // Set camera flipped to static_cast<bool>(settings.GetInt("camera-flipped", 1)).
         bool camera_flipped = static_cast<bool>(settings.GetInt("camera-flipped", 1));
         camera_->SetHMirror(camera_flipped);
         camera_->SetVFlip(camera_flipped);
     }
 
-    /*
-        ESP-SparkBot 的底座
-        https://gitee.com/esp-friends/esp_sparkbot/tree/master/example/tank/c2_tracked_chassis
-    */
+    /* Implement InitializeEchoUart. */
     void InitializeEchoUart() {
         uart_config_t uart_config = {
             .baud_rate = ECHO_UART_BAUD_RATE,
@@ -205,7 +202,7 @@ private:
 
     void InitializeTools() {
         auto& mcp_server = McpServer::GetInstance();
-        // 定义设备的属性
+        // Call AddTool.
         mcp_server.AddTool("self.chassis.get_light_mode", "获取灯光效果编号", PropertyList(),
                            [this](const PropertyList& properties) -> ReturnValue {
                                if (light_mode_ < 2) {
@@ -266,7 +263,7 @@ private:
         mcp_server.AddTool("self.camera.set_camera_flipped", "翻转摄像头图像方向", PropertyList(),
                            [this](const PropertyList& properties) -> ReturnValue {
                                Settings settings("sparkbot", true);
-                               // 考虑到部分复刻使用了不可动摄像头的设计，默认启用翻转
+                               // Set flipped to .
                                bool flipped =
                                    !static_cast<bool>(settings.GetInt("camera-flipped", 1));
 

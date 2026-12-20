@@ -4,8 +4,8 @@
 #include <string>
 #include "sd_protocol_types.h"
 
-#define CONFIG_ENABLE_INTERNAL_PULLUP   false     // 后续是否启用内部上拉
-#define CONFIG_DEFAULT_MOUNT_POINT      "/sdcard" // 默认挂载点
+#define CONFIG_ENABLE_INTERNAL_PULLUP   false     // Define the CONFIG_ENABLE_INTERNAL_PULLUP configuration value.
+#define CONFIG_DEFAULT_MOUNT_POINT      "/sdcard" // Define the CONFIG_DEFAULT_MOUNT_POINT configuration value.
 
 class SdCard {
 public:

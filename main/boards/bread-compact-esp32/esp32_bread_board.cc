@@ -92,15 +92,15 @@ private:
 
     void InitializeButtons() {
         
-        // 配置 GPIO
+        // Configure GPIO
         gpio_config_t io_conf = {
-            .pin_bit_mask = 1ULL << BUILTIN_LED_GPIO,  // 设置需要配置的 GPIO 引脚
-            .mode = GPIO_MODE_OUTPUT,           // 设置为输出模式
-            .pull_up_en = GPIO_PULLUP_DISABLE,  // 禁用上拉
-            .pull_down_en = GPIO_PULLDOWN_DISABLE,  // 禁用下拉
-            .intr_type = GPIO_INTR_DISABLE      // 禁用中断
+            .pin_bit_mask = 1ULL << BUILTIN_LED_GPIO,  // Set pin bit mask to 1ULL << BUILTIN_LED_GPIO.
+            .mode = GPIO_MODE_OUTPUT,           // Set mode to GPIO_MODE_OUTPUT.
+            .pull_up_en = GPIO_PULLUP_DISABLE,  // Set pull up en to GPIO_PULLUP_DISABLE.
+            .pull_down_en = GPIO_PULLDOWN_DISABLE,  // Set pull down en to GPIO_PULLDOWN_DISABLE.
+            .intr_type = GPIO_INTR_DISABLE      // Set intr type to GPIO_INTR_DISABLE.
         };
-        gpio_config(&io_conf);  // 应用配置
+        gpio_config(&io_conf);  // Call gpio_config.
 
         boot_button_.OnClick([this]() {
             auto& app = Application::GetInstance();
@@ -127,7 +127,7 @@ private:
         });
     }
 
-    // 物联网初始化，添加对 AI 可见设备
+    // Call InitializeTools.
     void InitializeTools() {
         static LampController lamp(LAMP_GPIO);
     }

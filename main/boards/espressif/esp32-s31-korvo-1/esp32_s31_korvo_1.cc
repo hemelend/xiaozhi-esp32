@@ -18,7 +18,7 @@
 
 #define TAG "Esp32S31Korvo1"
 
-// GPIO42 电阻分压网络上的 4 个 ADC 按键（上拉 10K 到 3.3V）。
+// Declare the enum value.
 typedef enum {
     BSP_ADC_BUTTON_SET,
     BSP_ADC_BUTTON_MODE,
@@ -27,15 +27,15 @@ typedef enum {
     BSP_ADC_BUTTON_NUM
 } bsp_adc_button_t;
 
-// ADC 按键自定义驱动（官方 BSP 方案：S31 软件校准 + 相邻键中点窗口）。
-// 中心电压在 config.h 中定义（官方数据，本板与官方一致：VOL+ 最低，SET 最高）。
+// Declare the struct value.
+// Declare the struct value.
 typedef struct {
     button_driver_t base;
     uint16_t min_mv;
     uint16_t max_mv;
 } korvo_adc_button_driver_t;
 
-// 按键梯形表：必须按中心电压升序排列，窗口取相邻键中点
+// Declare the struct value.
 typedef struct {
     bsp_adc_button_t button;
     uint16_t center_mv;
@@ -111,7 +111,7 @@ private:
     }
 
     void InitializeButtons() {
-        // BOOT 键：启动阶段进入配网，其他时候切换对话状态
+        // Call OnClick.
         boot_button_.OnClick([this]() {
             auto& app = Application::GetInstance();
             if (app.GetDeviceState() == kDeviceStateStarting) {
@@ -121,8 +121,8 @@ private:
             app.ToggleChatState();
         });
 
-        // 4 个 ADC 按键在 GPIO42（ESP32-S31 的 ADC1 通道 0）。
-        // 通道参数与官方 BSP 一致（0dB 衰减），随后执行 S31 SAR 软件校准。
+        // Set adc unit config to {.
+        // Set adc unit config to {.
         const adc_oneshot_unit_init_cfg_t adc_unit_config = {
             .unit_id = ADC_UNIT_1,
         };
@@ -135,7 +135,7 @@ private:
         s_button_adc_handle = adc_handle_;
         ESP_ERROR_CHECK(bsp_s31_adc_calibration_init(adc_handle_, ADC_UNIT_1, ADC_CHANNEL_0));
 
-        // 按键窗口：相邻键中心电压的中点（官方 BSP 算法，梯形表已按升序排列）
+        // Set button config to {}.
         const button_config_t button_config = {};
         for (int i = 0; i < BSP_ADC_BUTTON_NUM; i++) {
             const bsp_adc_button_t button = s_button_ladder[i].button;
@@ -177,7 +177,7 @@ private:
     }
 
     void InitializeRgbDisplay() {
-        esp_lcd_panel_io_handle_t panel_io = nullptr; // RGB 面板不使用 panel IO
+        esp_lcd_panel_io_handle_t panel_io = nullptr; // Set panel io to nullptr.
         esp_lcd_panel_handle_t panel_handle = nullptr;
 
         esp_lcd_rgb_panel_config_t rgb_config = {
@@ -200,8 +200,8 @@ private:
             .in_color_format = LCD_COLOR_FMT_RGB565,
             .out_color_format = LCD_COLOR_FMT_RGB565,
             .num_fbs = 2,
-            // bounce buffer 必须保持较小：太大会耗尽内部 SRAM，
-            // 在启动负载尖峰时引发 LCD underrun（参考板实测 8 行最稳）。
+            // Set bounce buffer size px to DISPLAY_WIDTH * 8.
+            // Set bounce buffer size px to DISPLAY_WIDTH * 8.
             .bounce_buffer_size_px = DISPLAY_WIDTH * 8,
             .hsync_gpio_num = LCD_RGB_HSYNC,
             .vsync_gpio_num = LCD_RGB_VSYNC,
@@ -300,8 +300,8 @@ private:
             .xclk_io = CAMERA_PIN_XCLK,
         };
 
-        // 参数以官方 factory demo 的 BSP 实测值为准：
-        // SCCB 复用 codec 的 I2C 总线（10kHz），XCLK 20MHz。
+        // Set sccb config to {.
+        // Set sccb config to {.
         esp_video_init_sccb_config_t sccb_config = {
             .init_sccb = false,
             .i2c_handle = codec_i2c_bus_,

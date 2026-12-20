@@ -91,7 +91,7 @@ private:
             return false;
         }
 
-        // GC2145 在异常状态下可能不响应 SCCB，先软复位（0xfe bit7），再切到 page 0。
+        // Declare the reset cmd value.
         uint8_t reset_cmd[2] = {0xFE, 0x80};
         if (i2c_master_transmit(dev_handle, reset_cmd, sizeof(reset_cmd), 200) == ESP_OK) {
             vTaskDelay(pdMS_TO_TICKS(100));
@@ -233,8 +233,8 @@ private:
             }
         }
 
-        // OV2640/OV3660 与 GC2145 的寄存器协议不同，先按各自方式探测；
-        // 只有都没命中时才尝试 GC2145，避免软复位干扰已经识别到的 OV 传感器。
+        // Check this condition.
+        // Check this condition.
         if (!camera_found) {
             uint16_t gc2145_pid = 0;
             if (DetectGc2145Camera(gc2145_pid)) {
@@ -254,7 +254,7 @@ private:
             ledc_stop(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL, 0);
             camera_type_ = OTTO_CAMERA_NONE;
         } else {
-            // 根据 PID 判断摄像头类型
+            // Check this condition.
             if (detected_pid == OTTO_OV2640_PID_1 || detected_pid == OTTO_OV2640_PID_2) {
                 camera_type_ = OTTO_CAMERA_OV2640;
                 ESP_LOGI(TAG, "摄像头类型: OV2640 (PID=0x%04X)", detected_pid);
@@ -360,10 +360,10 @@ private:
             return false;
         }
 
-        // 释放检测阶段占用的 I2C 资源，避免与 esp_camera 初始化冲突。
+        // Call i2c_del_master_bus.
         i2c_del_master_bus(i2c_bus_);
         i2c_bus_ = nullptr;
-        // 停止检测阶段输出的 XCLK，交由 esp_camera 自行接管。
+        // Call ledc_stop.
         ledc_stop(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL, 0);
 
         camera_config_t config = {};
@@ -431,7 +431,7 @@ public:
           has_camera_(false),
           camera_type_(OTTO_CAMERA_NONE) {
 #if OTTO_HARDWARE_VERSION == OTTO_VERSION_AUTO
-        // GPIO15/GPIO16 在摄像头版上有外部上拉；无摄像头版由内部弱下拉保持为低。
+        // Set is camera board  to DetectHardwareVersion().
         is_camera_board_ = DetectHardwareVersion();
         ESP_LOGI(TAG, "自动检测硬件版本: %s", is_camera_board_ ? "摄像头版" : "无摄像头版");
 #elif OTTO_HARDWARE_VERSION == OTTO_VERSION_CAMERA

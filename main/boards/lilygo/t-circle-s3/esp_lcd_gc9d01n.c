@@ -132,7 +132,7 @@ esp_err_t esp_lcd_new_panel_gc9d01n(const esp_lcd_panel_io_handle_t io, const es
     ESP_LOGD(TAG, "new gc9d01n panel @%p", gc9d01n);
 
     // ESP_LOGI(TAG, "LCD panel create success, version: %d.%d.%d", ESP_LCD_GC9D01N_VER_MAJOR, ESP_LCD_GC9D01N_VER_MINOR,
-    //          ESP_LCD_GC9D01N_VER_PATCH);
+    // ESP_LCD_GC9D01N_VER_PATCH);
 
     return ESP_OK;
 
@@ -177,7 +177,7 @@ static esp_err_t panel_gc9d01n_reset(esp_lcd_panel_t *panel){
 }
 
 static const gc9d01n_lcd_init_cmd_t vendor_specific_init_default[] = {
-    //  {cmd, { data }, data_size, delay_ms}
+    // {cmd, { data }, data_size, delay_ms}
     // Enable Inter Register
     {0xFE, (uint8_t[]){0x00}, 0, 0},
     {0xEF, (uint8_t[]){0x00}, 0, 0},

@@ -10,10 +10,10 @@ static const char TAG[] = "WaveshareAudioCodec";
 WaveshareAudioCodec::WaveshareAudioCodec(void* i2c_master_handle, int input_sample_rate, int output_sample_rate,
     gpio_num_t mclk, gpio_num_t bclk, gpio_num_t ws, gpio_num_t dout, gpio_num_t din,
     gpio_num_t pa_pin, uint8_t es8389_addr, uint8_t es7210_addr, bool input_reference) {
-    duplex_ = true; // 是否双工
+    duplex_ = true; // Set duplex  to true.
     pa_pin_ = pa_pin;
-    input_reference_ = input_reference; // 是否使用参考输入，实现回声消除
-    input_channels_ = input_reference_ ? 2 : 1; // 输入通道数
+    input_reference_ = input_reference; // Set input reference  to input_reference.
+    input_channels_ = input_reference_ ? 2 : 1; // Set input channels  to input_reference_ ? 2 : 1.
     input_sample_rate_ = input_sample_rate;
     output_sample_rate_ = output_sample_rate;
 
@@ -201,7 +201,7 @@ void WaveshareAudioCodec::EnableInput(bool enable) {
         esp_codec_dev_sample_info_t fs = {
             .bits_per_sample = 16,
             .channel = 4,
-            .channel_mask = ESP_CODEC_DEV_MAKE_CHANNEL_MASK(0),//0是MIC1  1是MIC3 2是MIC2 3是MIC4 ,目前只有0有效，其他还无效
+            .channel_mask = ESP_CODEC_DEV_MAKE_CHANNEL_MASK(0),// Set channel mask to ESP_CODEC_DEV_MAKE_CHANNEL_MASK(0).
             .sample_rate = (uint32_t)input_sample_rate_,
             .mclk_multiple = 0,
         };
@@ -268,7 +268,7 @@ int WaveshareAudioCodec::Write(const int16_t* data, int frames)
         return frames;
     }
 
-    // xiaozhi 上层通常是 mono，这里统一扩展成 stereo
+    // Call resize.
     stereo_buffer_.resize(frames * 2);
 
     for (int i = 0; i < frames; i++) {
